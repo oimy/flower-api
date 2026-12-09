@@ -1,0 +1,9 @@
+${AnsiColor.BRIGHT_MAGENTA}      :::::::::: :::      ${AnsiColor.BRIGHT_YELLOW}  .---.  ${AnsiColor.BRIGHT_MAGENTA}        :::       ::: :::::::::: :::::::::
+${AnsiColor.BRIGHT_MAGENTA}     :+:        :+:       ${AnsiColor.BRIGHT_YELLOW} ( @ @ ) ${AnsiColor.BRIGHT_MAGENTA}       :+:       :+: :+:        :+:    :+:
+${AnsiColor.BRIGHT_MAGENTA}    +:+        +:+        ${AnsiColor.BRIGHT_YELLOW} ('---') ${AnsiColor.BRIGHT_MAGENTA}      +:+       +:+ +:+        +:+    +:+
+${AnsiColor.BRIGHT_MAGENTA}   :#::+::#   +#+         ${AnsiColor.BRIGHT_GREEN}  ( | )  ${AnsiColor.BRIGHT_MAGENTA}     +#+  +:+  +#+ +#++:++#   +#++:++#:
+${AnsiColor.BRIGHT_MAGENTA}  +#+        +#+          ${AnsiColor.BRIGHT_GREEN}  ( | ) ${AnsiColor.BRIGHT_MAGENTA}     +#+ +#+#+ +#+ +#+        +#+    +#+
+${AnsiColor.BRIGHT_MAGENTA} #+#        #+#           ${AnsiColor.BRIGHT_GREEN}  _\|/_  ${AnsiColor.BRIGHT_MAGENTA}   #+#+# #+#+#  #+#        #+#    #+#
+${AnsiColor.BRIGHT_MAGENTA}###        ##########    ${AnsiColor.BRIGHT_GREEN}    \|/   ${AnsiColor.BRIGHT_MAGENTA}  ###   ###   ########## ###    ###
+${AnsiColor.BRIGHT_GREEN}~*~ * ~*~ * ~*~ * ~*~ *${AnsiColor.BRIGHT_MAGENTA}  :: ${spring.application.name} ::  ${AnsiColor.BRIGHT_GREEN}~*~ * ~*~ * ~*~ * ~*~ * ~*~ * ~*~ *
+${AnsiColor.DEFAULT}

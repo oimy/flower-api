@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:31336/flower
+    username: flower_api
+    password: 1234
+
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false
+
+  jpa:
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        highlight_sql: true
+
+logging:
+  level:
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.web: DEBUG
+
+springdoc:
+  api-docs:
+    enabled: true
+
+server:
+  port: 8020
+
+asvault:
+  url: https://localhost:31301
