@@ -16,7 +16,11 @@ class DeploymentController(
     @Audited
     @Operation(summary = "Update deployment", description = "Updates deployment settings for an application")
     fun modify(@PathVariable applicationSrl: Long, @RequestBody deployment: DeploymentModifyPayload) {
-        deploymentService.modify(applicationSrl = applicationSrl, replicaCount = deployment.replicaCount)
+        deploymentService.modify(
+            applicationSrl = applicationSrl,
+            replicaCount = deployment.replicaCount,
+            etcMap = deployment.etcMap
+        )
     }
 
     @GetMapping("/{applicationSrl}/deployments")
@@ -60,6 +64,7 @@ class DeploymentController(
             deploymentSrl = deploymentSrl,
             containerSrl = containerSrl,
             image = container.image,
+            imagePullPolicy = container.imagePullPolicy,
             entrypoints = container.entrypoints,
             args = container.args,
             resourceMap = container.resourceMap,

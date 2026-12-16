@@ -19,7 +19,13 @@ class VolumeMountController(
     @Audited
     @Operation(summary = "Create volume mount", description = "Creates a new volume mount for an application")
     fun save(@RequestBody mount: VolumeMountSavePayload) {
-        volumeMountService.save(containerSrl = mount.containerSrl, volumeSrl = mount.volumeSrl, path = mount.path)
+        volumeMountService.save(
+            containerSrl = mount.containerSrl,
+            volumeSrl = mount.volumeSrl,
+            path = mount.path,
+            subPath = mount.subPath,
+            readOnly = mount.readOnly,
+        )
     }
 
     @GetMapping

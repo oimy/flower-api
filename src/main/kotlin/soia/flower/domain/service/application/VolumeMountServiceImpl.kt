@@ -29,19 +29,31 @@ class VolumeMountServiceImpl(
         val mountEntities: List<ApplicationVolumeMountEntity> = mounts.map { mount ->
             val containerEntity = containerEntityNameMap[mount.containerName] ?: throw EntityNotFoundException()
             val volumeEntity = volumeEntityNameMap[mount.volumeName] ?: throw EntityNotFoundException()
-            ApplicationVolumeMountEntity(container = containerEntity, volume = volumeEntity, path = mount.path)
+            ApplicationVolumeMountEntity(
+                container = containerEntity,
+                volume = volumeEntity,
+                path = mount.path,
+                subPath = mount.subPath,
+                readOnly = mount.readOnly
+            )
         }
         return volumeMountRepository.saveAll(mountEntities)
     }
 
     @Transactional
-    override fun save(containerSrl: Long, volumeSrl: Long, path: String) {
+    override fun save(containerSrl: Long, volumeSrl: Long, path: String, subPath: String?, readOnly: Boolean) {
         val containerEntity = containerRepository.findByIdOrNull(containerSrl)
             ?: throw EntityNotFoundException()
         val volumeEntity = volumeRepository.findByIdOrNull(volumeSrl)
             ?: throw EntityNotFoundException()
 
-        val mountEntity = ApplicationVolumeMountEntity(container = containerEntity, volume = volumeEntity, path = path)
+        val mountEntity = ApplicationVolumeMountEntity(
+            container = containerEntity,
+            volume = volumeEntity,
+            path = path,
+            subPath = subPath,
+            readOnly = readOnly
+        )
         volumeMountRepository.save(mountEntity)
     }
 

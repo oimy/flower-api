@@ -1,10 +1,13 @@
 package soia.flower.app.controller.application.payloads
 
 import io.swagger.v3.oas.annotations.media.Schema
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 
 data class ContainerModifyPayload(
     @field:Schema(description = "Container image", example = "soia/flower-api")
     val image: String,
+    @field:Schema(description = "Image pull policy", example = "IF_NOT_PRESENT")
+    val imagePullPolicy: ImagePullPolicy,
     @field:Schema(description = "Entrypoints", example = "[\"java\", \"-jar\", \"app.jar\"]")
     val entrypoints: List<String>,
     @field:Schema(description = "Arguments", example = "[\"--spring.profiles.active=prod\"]")

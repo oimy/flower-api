@@ -8,7 +8,7 @@ interface EnvironmentService {
 
     fun saveAll(applicationEntity: ApplicationEntity, environments: List<EnvironmentSave>)
 
-    fun save(applicationSrl: Long, name: String, label: String, value: String)
+    fun save(applicationSrl: Long, name: String, value: String)
 
     fun findAllByApplication(applicationSrl: Long): List<Environment>
 

@@ -9,6 +9,8 @@ data class VolumeMount(
     val containerSrl: Long,
     val volumeSrl: Long,
     val path: String,
+    val subPath: String?,
+    val readOnly: Boolean,
 
     override val srl: Long,
     override val createdBy: UUID,
@@ -22,6 +24,8 @@ data class VolumeMount(
         containerSrl = mount.container.srl,
         volumeSrl = mount.volume.srl,
         path = mount.path,
+        subPath = mount.subPath,
+        readOnly = mount.readOnly,
 
         srl = mount.srl,
         createdBy = mount.createdBy,

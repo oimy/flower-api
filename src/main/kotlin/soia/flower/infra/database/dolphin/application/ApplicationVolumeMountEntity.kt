@@ -22,5 +22,9 @@ class ApplicationVolumeMountEntity(
     var volume: ApplicationVolumeEntity,
 
     var path: String,
+
+    var subPath: String?,
+
+    var readOnly: Boolean,
 ) :
     BaseEntity()

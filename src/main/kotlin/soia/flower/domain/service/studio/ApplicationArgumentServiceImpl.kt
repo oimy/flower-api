@@ -3,6 +3,7 @@ package soia.flower.domain.service.studio
 import org.springframework.stereotype.Service
 import soia.flower.domain.service.application.values.*
 import soia.flower.domain.service.studio.values.ApplicationCreation
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 import soia.flower.infra.database.dolphin.application.enums.ProtocolType
 import soia.flower.infra.database.dolphin.application.enums.ServiceType
 
@@ -49,6 +50,7 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
             ContainerSave(
                 name = name,
                 image = image,
+                imagePullPolicy = ImagePullPolicy.IF_NOT_PRESENT,
                 entrypoints = emptyList(),
                 args = emptyList(),
                 resourceMap = mapOf(),

@@ -8,10 +8,14 @@ data class VolumeMountPayload(
     val containerSrl: Long,
     val volumeSrl: Long,
     val path: String,
+    val subPath: String?,
+    val readOnly: Boolean,
 ) {
     constructor(mount: VolumeMount) : this(
         containerSrl = mount.containerSrl,
         volumeSrl = mount.volumeSrl,
-        path = mount.path
+        path = mount.path,
+        subPath = mount.subPath,
+        readOnly = mount.readOnly,
     )
 }

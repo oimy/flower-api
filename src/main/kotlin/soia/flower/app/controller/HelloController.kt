@@ -15,7 +15,10 @@ class HelloController {
     @GetMapping
     fun hello() = "hello flower!"
 
-    @Operation(summary = "Datetime conversion check", description = "Checks conversion between OffsetDateTime and LocalDateTime")
+    @Operation(
+        summary = "Datetime conversion check",
+        description = "Checks conversion between OffsetDateTime and LocalDateTime"
+    )
     @PostMapping("/datetime")
     fun checkDatetime(@RequestBody datetime: Datetime) = mapOf<String, Any>(
         "local" to datetime.offsetDatetime.asLocal(),
@@ -26,6 +29,6 @@ class HelloController {
 
     data class Datetime(
         @field:Schema(description = "Datetime with offset", example = "2024-12-09T00:27:00+09:00")
-        val offsetDatetime: OffsetDateTime
+        val offsetDatetime: OffsetDateTime,
     )
 }

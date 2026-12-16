@@ -14,7 +14,7 @@ interface VolumeMountService {
         mounts: List<VolumeMountSave>,
     ): List<ApplicationVolumeMountEntity>
 
-    fun save(containerSrl: Long, volumeSrl: Long, path: String)
+    fun save(containerSrl: Long, volumeSrl: Long, path: String, subPath: String?, readOnly: Boolean)
 
     fun findAllByVolume(volumeSrl: Long): List<VolumeMount>
 

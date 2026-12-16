@@ -3,6 +3,7 @@ package soia.flower.infra.database.dolphin.build
 import jakarta.persistence.*
 import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.base.BaseEntity
+import soia.flower.infra.database.dolphin.build.enums.SecretFormType
 
 /**
  * # application_secret_storage
@@ -10,7 +11,7 @@ import soia.flower.infra.database.dolphin.base.BaseEntity
  * @property application (application)
  * @property name secret name
  * @property sourcePath path to secret source
- * @property mountPath path to mount secret
+ * @property formType secret form type
  */
 @Entity
 @Table(name = "application_secret_storage")
@@ -23,6 +24,6 @@ class ApplicationSecretStorageEntity(
 
     var sourcePath: String,
 
-    var mountPath: String,
+    var formType: SecretFormType,
 ) :
     BaseEntity()

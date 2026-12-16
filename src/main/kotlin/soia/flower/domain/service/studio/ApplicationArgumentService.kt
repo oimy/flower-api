@@ -16,6 +16,7 @@ interface ApplicationArgumentService {
         projectOwner: String,
         projectBranch: String,
         dockerfilePath: String,
-    ): ApplicationCreation
+    ):
+        ApplicationCreation
 
 }

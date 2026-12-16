@@ -23,7 +23,6 @@ class EnvironmentServiceImpl(
             ApplicationEnvironmentEntity(
                 application = applicationEntity,
                 name = environment.name,
-                label = environment.label,
                 value = environment.value
             )
         }
@@ -31,14 +30,13 @@ class EnvironmentServiceImpl(
     }
 
     @Transactional
-    override fun save(applicationSrl: Long, name: String, label: String, value: String) {
+    override fun save(applicationSrl: Long, name: String, value: String) {
         val applicationEntity: ApplicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
             ?: throw EntityNotFoundException()
 
         val environmentEntity = ApplicationEnvironmentEntity(
             application = applicationEntity,
             name = name,
-            label = label,
             value = value
         )
         environmentRepository.save(environmentEntity)

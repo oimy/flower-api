@@ -7,4 +7,5 @@ data class DeploymentModifyPayload(
     @field:Schema(description = "Replica count", example = "1")
     @field:Min(1)
     val replicaCount: Int,
+    val etcMap: Map<String, Any>,
 )

@@ -25,7 +25,6 @@ class EnvironmentController(
         environmentService.save(
             applicationSrl,
             name = environment.name,
-            label = environment.label,
             value = environment.value
         )
     }

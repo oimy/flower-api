@@ -8,7 +8,6 @@ import java.util.*
 data class Environment(
     val applicationSrl: Long,
     val name: String,
-    val label: String,
     val value: String,
 
     override val srl: Long,
@@ -22,7 +21,6 @@ data class Environment(
     constructor(environment: ApplicationEnvironmentEntity) : this(
         applicationSrl = environment.application.srl,
         name = environment.name,
-        label = environment.label,
         value = environment.value,
 
         srl = environment.srl,

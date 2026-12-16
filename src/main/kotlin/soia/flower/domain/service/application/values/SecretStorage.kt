@@ -2,6 +2,7 @@ package soia.flower.domain.service.application.values
 
 import soia.flower.domain.service.base.BaseValue
 import soia.flower.infra.database.dolphin.build.ApplicationSecretStorageEntity
+import soia.flower.infra.database.dolphin.build.enums.SecretFormType
 import java.time.LocalDateTime
 import java.util.*
 
@@ -9,7 +10,7 @@ data class SecretStorage(
     val applicationSrl: Long,
     val name: String,
     val sourcePath: String,
-    val mountPath: String,
+    val formType: SecretFormType,
 
     override val srl: Long,
     override val createdBy: UUID,
@@ -23,7 +24,7 @@ data class SecretStorage(
         applicationSrl = secretStorage.application.srl,
         name = secretStorage.name,
         sourcePath = secretStorage.sourcePath,
-        mountPath = secretStorage.mountPath,
+        formType = secretStorage.formType,
 
         srl = secretStorage.srl,
         createdBy = secretStorage.createdBy,

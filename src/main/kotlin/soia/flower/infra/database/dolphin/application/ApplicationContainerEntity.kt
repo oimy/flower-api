@@ -3,6 +3,7 @@ package soia.flower.infra.database.dolphin.application
 import jakarta.persistence.*
 import org.hibernate.annotations.JdbcTypeCode
 import org.hibernate.type.SqlTypes
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 import soia.flower.infra.database.dolphin.base.BaseEntity
 
 /**
@@ -28,19 +29,22 @@ class ApplicationContainerEntity(
 
     var image: String,
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @Enumerated(value = EnumType.STRING)
+    var imagePullPolicy: ImagePullPolicy,
+
+    @JdbcTypeCode(value = SqlTypes.JSON)
     val entrypoints: MutableList<String>,
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @JdbcTypeCode(value = SqlTypes.JSON)
     val args: MutableList<String>,
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @JdbcTypeCode(value = SqlTypes.JSON)
     val resourceMap: MutableMap<String, Any>,
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @JdbcTypeCode(value = SqlTypes.JSON)
     val probeMap: MutableMap<String, Any>,
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @JdbcTypeCode(value = SqlTypes.JSON)
     val etcMap: MutableMap<String, Any>,
 ) :
     BaseEntity() {

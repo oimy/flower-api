@@ -7,4 +7,6 @@ data class VolumeMountSavePayload(
     val containerSrl: Long,
     val volumeSrl: Long,
     val path: String,
+    val subPath: String?,
+    val readOnly: Boolean,
 )

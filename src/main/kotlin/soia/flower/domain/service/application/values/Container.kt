@@ -2,6 +2,7 @@ package soia.flower.domain.service.application.values
 
 import soia.flower.domain.service.base.BaseValue
 import soia.flower.infra.database.dolphin.application.ApplicationContainerEntity
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 import java.time.LocalDateTime
 import java.util.*
 
@@ -9,6 +10,7 @@ data class Container(
     val deploymentSrl: Long,
     val name: String,
     val image: String,
+    val imagePullPolicy: ImagePullPolicy,
     val entrypoints: MutableList<String>,
     val args: MutableList<String>,
     val resourceMap: MutableMap<String, Any>,
@@ -27,6 +29,7 @@ data class Container(
         deploymentSrl = container.deployment.srl,
         name = container.name,
         image = container.image,
+        imagePullPolicy = container.imagePullPolicy,
         entrypoints = container.entrypoints,
         args = container.args,
         resourceMap = container.resourceMap,

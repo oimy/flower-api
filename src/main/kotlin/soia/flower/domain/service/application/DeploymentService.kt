@@ -5,6 +5,7 @@ import soia.flower.domain.service.application.values.ContainerSave
 import soia.flower.domain.service.application.values.Deployment
 import soia.flower.infra.database.dolphin.application.ApplicationDeploymentEntity
 import soia.flower.infra.database.dolphin.application.ApplicationEntity
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 
 
 interface DeploymentService {
@@ -17,7 +18,7 @@ interface DeploymentService {
 
     fun findByApplication(applicationSrl: Long): Deployment
 
-    fun modify(applicationSrl: Long, replicaCount: Int)
+    fun modify(applicationSrl: Long, replicaCount: Int, etcMap: Map<String, Any>)
 
     fun saveContainer(applicationSrl: Long, deploymentSrl: Long, name: String, image: String)
 
@@ -28,6 +29,7 @@ interface DeploymentService {
         deploymentSrl: Long,
         containerSrl: Long,
         image: String,
+        imagePullPolicy: ImagePullPolicy,
         entrypoints: List<String>,
         args: List<String>,
         resourceMap: Map<String, Any>,

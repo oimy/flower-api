@@ -2,6 +2,7 @@ package soia.flower.app.controller.application.payloads
 
 import io.swagger.v3.oas.annotations.media.Schema
 import soia.flower.domain.service.application.values.Container
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 
 @Schema(description = "Container information")
 data class ContainerPayload(
@@ -9,6 +10,7 @@ data class ContainerPayload(
     val deploymentSrl: Long,
     val name: String,
     val image: String,
+    val imagePullPolicy: ImagePullPolicy,
     val entrypoints: List<String>,
     val args: List<String>,
     val resourceMap: MutableMap<String, Any>,
@@ -20,6 +22,7 @@ data class ContainerPayload(
         deploymentSrl = container.deploymentSrl,
         name = container.name,
         image = container.image,
+        imagePullPolicy = container.imagePullPolicy,
         entrypoints = container.entrypoints,
         args = container.args,
         resourceMap = container.resourceMap,

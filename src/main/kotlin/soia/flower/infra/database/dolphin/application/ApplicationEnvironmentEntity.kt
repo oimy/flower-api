@@ -8,7 +8,6 @@ import soia.flower.infra.database.dolphin.base.BaseEntity
  *
  * @property application (application)
  * @property name name
- * @property label config key
  * @property value config value
  */
 @Entity
@@ -20,7 +19,6 @@ class ApplicationEnvironmentEntity(
 
     var name: String,
 
-    var label: String,
-
     var value: String,
-) : BaseEntity()
+) :
+    BaseEntity()

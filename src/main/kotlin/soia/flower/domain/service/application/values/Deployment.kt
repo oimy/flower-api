@@ -7,6 +7,7 @@ import java.util.*
 
 data class Deployment(
     val replicaCount: Int,
+    val etcMap: Map<String, Any>,
 
     override val srl: Long,
     override val createdBy: UUID,
@@ -18,6 +19,7 @@ data class Deployment(
 
     constructor(deployment: ApplicationDeploymentEntity) : this(
         replicaCount = deployment.replicaCount,
+        etcMap = deployment.etcMap,
 
         srl = deployment.srl,
         createdBy = deployment.createdBy,

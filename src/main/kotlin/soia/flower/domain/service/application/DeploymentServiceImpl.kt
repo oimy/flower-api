@@ -7,12 +7,14 @@ import soia.flower.domain.service.application.values.Container
 import soia.flower.domain.service.application.values.ContainerSave
 import soia.flower.domain.service.application.values.Deployment
 import soia.flower.infra.database.dolphin.application.*
+import soia.flower.infra.database.dolphin.application.enums.ImagePullPolicy
 
 @Service
 class DeploymentServiceImpl(
     private val deploymentRepository: ApplicationDeploymentRepository,
     private val applicationRepository: ApplicationRepository,
-) : DeploymentService {
+) :
+    DeploymentService {
 
     @Transactional
     override fun save(
@@ -28,6 +30,7 @@ class DeploymentServiceImpl(
                 deployment = deploymentEntity,
                 name = container.name,
                 image = container.image,
+                imagePullPolicy = container.imagePullPolicy,
                 entrypoints = container.entrypoints.toMutableList(),
                 args = container.args.toMutableList(),
                 resourceMap = container.resourceMap.toMutableMap(),
@@ -45,11 +48,12 @@ class DeploymentServiceImpl(
             ?: throw EntityNotFoundException()
 
     @Transactional
-    override fun modify(applicationSrl: Long, replicaCount: Int) {
-        val applicationEntity =
-            applicationRepository.findBySrlFetchEager(applicationSrl) ?: throw EntityNotFoundException()
+    override fun modify(applicationSrl: Long, replicaCount: Int, etcMap: Map<String, Any>) {
+        val applicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
+            ?: throw EntityNotFoundException()
 
         applicationEntity.deployment?.replicaCount = replicaCount
+        applicationEntity.deployment?.etcMap = etcMap
     }
 
     @Transactional
@@ -68,6 +72,7 @@ class DeploymentServiceImpl(
             deployment = deploymentEntity,
             name = name,
             image = image,
+            imagePullPolicy = ImagePullPolicy.IF_NOT_PRESENT,
             entrypoints = mutableListOf(),
             args = mutableListOf(),
             resourceMap = mutableMapOf(),
@@ -96,6 +101,7 @@ class DeploymentServiceImpl(
         deploymentSrl: Long,
         containerSrl: Long,
         image: String,
+        imagePullPolicy: ImagePullPolicy,
         entrypoints: List<String>,
         args: List<String>,
         resourceMap: Map<String, Any>,
@@ -111,6 +117,7 @@ class DeploymentServiceImpl(
             ?: throw EntityNotFoundException()
 
         containerEntity.image = image
+        containerEntity.imagePullPolicy = imagePullPolicy
         containerEntity.entrypoints.clear()
         containerEntity.entrypoints.addAll(entrypoints)
         containerEntity.args.clear()

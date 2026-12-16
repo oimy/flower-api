@@ -1,6 +1,8 @@
 package soia.flower.infra.database.dolphin.application
 
 import jakarta.persistence.*
+import org.hibernate.annotations.JdbcTypeCode
+import org.hibernate.type.SqlTypes
 import org.springframework.dao.DataIntegrityViolationException
 import soia.flower.infra.database.dolphin.base.BaseEntity
 
@@ -19,6 +21,9 @@ class ApplicationDeploymentEntity(
     var application: ApplicationEntity,
 
     var replicaCount: Int,
+
+    @JdbcTypeCode(value = SqlTypes.JSON)
+    var etcMap: Map<String, Any> = mapOf(),
 ) :
     BaseEntity() {
 
