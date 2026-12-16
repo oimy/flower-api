@@ -1,7 +1,6 @@
-package soia.flower.infra.database.dolphin.build
+package soia.flower.infra.database.dolphin.application
 
 import jakarta.persistence.*
-import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.base.BaseEntity
 import soia.flower.infra.database.dolphin.build.enums.SecretFormType
 

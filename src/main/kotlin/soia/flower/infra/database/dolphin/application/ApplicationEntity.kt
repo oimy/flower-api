@@ -5,7 +5,6 @@ import org.springframework.dao.DataIntegrityViolationException
 import soia.flower.infra.database.dolphin.base.BaseEntity
 import soia.flower.infra.database.dolphin.build.ApplicationBuildJobEntity
 import soia.flower.infra.database.dolphin.build.ApplicationProjectEntity
-import soia.flower.infra.database.dolphin.build.ApplicationSecretStorageEntity
 
 /**
  * # application
