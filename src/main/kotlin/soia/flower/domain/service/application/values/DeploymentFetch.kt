@@ -7,6 +7,7 @@ import java.util.*
 
 data class DeploymentFetch(
     val replicaCount: Int,
+    val etcMap: Map<String, Any>,
 
     val containers: List<Container>,
 
@@ -20,6 +21,7 @@ data class DeploymentFetch(
 
     constructor(deployment: ApplicationDeploymentEntity) : this(
         replicaCount = deployment.replicaCount,
+        etcMap = deployment.etcMap,
 
         containers = deployment.containers.map { Container(it) },
 
