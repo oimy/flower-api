@@ -1,4 +1,4 @@
-package soia.flower.infra.asvault.apis.auth
+package soia.flower.infra.asvault.models.auth
 
 data class AsvaultApproleListResponse(
     val auth: Any?,

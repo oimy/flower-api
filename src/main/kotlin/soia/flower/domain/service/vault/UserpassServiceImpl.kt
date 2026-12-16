@@ -2,9 +2,9 @@ package soia.flower.domain.service.vault
 
 import org.springframework.stereotype.Service
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.apis.auth.AsvaultUserpassListResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultUserpassLoginResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultUserpassReadResponse
+import soia.flower.infra.asvault.models.auth.AsvaultUserpassListResponse
+import soia.flower.infra.asvault.models.auth.AsvaultUserpassLoginResponse
+import soia.flower.infra.asvault.models.auth.AsvaultUserpassReadResponse
 
 @Service
 class UserpassServiceImpl(

@@ -1,12 +1,12 @@
-package soia.flower.infra.asvault.models.auth
+package soia.flower.infra.asvault.apis.auth
 
 import org.springframework.http.HttpMethod
 import soia.flower.infra.asvault.AsvaultApi
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleGenerateSecretIdResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleListResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleReadResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleReadRoleIdResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleGenerateSecretIdResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleListResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleReadResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleReadRoleIdResponse
 
 class AsvaultApprole(client: AsvaultClient) : AsvaultApi(client) {
 

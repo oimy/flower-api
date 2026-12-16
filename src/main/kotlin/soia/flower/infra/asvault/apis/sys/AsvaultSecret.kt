@@ -1,11 +1,12 @@
-package soia.flower.infra.asvault.models.sys
+package soia.flower.infra.asvault.apis.sys
 
 import org.springframework.http.HttpMethod
 import soia.flower.infra.asvault.AsvaultApi
 import soia.flower.infra.asvault.AsvaultClient
 import soia.flower.infra.asvault.AsvaultRequest
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretCreateResponse
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretReadResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretCreateResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretListResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretReadResponse
 
 class AsvaultSecret(
     private val mountPath: String,

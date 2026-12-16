@@ -1,4 +1,4 @@
-package soia.flower.infra.asvault.apis.sys
+package soia.flower.infra.asvault.models.sys
 
 /**
  * # Capabilities

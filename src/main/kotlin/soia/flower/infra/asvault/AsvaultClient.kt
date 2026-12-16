@@ -8,10 +8,10 @@ import org.springframework.web.client.RestClient
 import soia.flower.domain.log.Logging
 import soia.flower.infra.asvault.exceptions.VaultAuthorizationException
 import soia.flower.infra.asvault.exceptions.VaultEmptyResultException
-import soia.flower.infra.asvault.models.auth.AsvaultApprole
-import soia.flower.infra.asvault.models.auth.AsvaultUserpass
-import soia.flower.infra.asvault.models.sys.AsvaultPolicy
-import soia.flower.infra.asvault.models.sys.AsvaultSecret
+import soia.flower.infra.asvault.apis.auth.AsvaultApprole
+import soia.flower.infra.asvault.apis.auth.AsvaultUserpass
+import soia.flower.infra.asvault.apis.sys.AsvaultPolicy
+import soia.flower.infra.asvault.apis.sys.AsvaultSecret
 import java.nio.charset.StandardCharsets
 import kotlin.reflect.KClass
 

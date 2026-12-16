@@ -1,7 +1,7 @@
 package soia.flower.domain.service.vault
 
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretCreateResponse
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretReadResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretCreateResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretReadResponse
 
 interface SecretService {
 

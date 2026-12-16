@@ -2,8 +2,8 @@ package soia.flower.domain.service.vault
 
 import org.springframework.stereotype.Service
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretCreateResponse
-import soia.flower.infra.asvault.apis.sys.AsvaultSecretReadResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretCreateResponse
+import soia.flower.infra.asvault.models.sys.AsvaultSecretReadResponse
 
 @Service
 class SecretServiceImpl(

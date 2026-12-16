@@ -1,6 +1,6 @@
 package soia.flower.domain.service.vault.values
 
-import soia.flower.infra.asvault.apis.sys.AsvaultPolicyRecord
+import soia.flower.infra.asvault.models.sys.AsvaultPolicyRecord
 
 data class ApplicationCreationPolicies(
     val secretMetadata: List<AsvaultPolicyRecord>,

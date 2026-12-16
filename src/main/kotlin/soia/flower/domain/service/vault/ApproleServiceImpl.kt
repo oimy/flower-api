@@ -2,10 +2,10 @@ package soia.flower.domain.service.vault
 
 import org.springframework.stereotype.Service
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleGenerateSecretIdResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleListResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleReadResponse
-import soia.flower.infra.asvault.apis.auth.AsvaultApproleReadRoleIdResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleGenerateSecretIdResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleListResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleReadResponse
+import soia.flower.infra.asvault.models.auth.AsvaultApproleReadRoleIdResponse
 
 @Service
 class ApproleServiceImpl(

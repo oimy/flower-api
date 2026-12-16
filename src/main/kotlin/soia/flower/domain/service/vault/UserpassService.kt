@@ -1,6 +1,6 @@
 package soia.flower.domain.service.vault
 
-import soia.flower.infra.asvault.apis.auth.AsvaultUserpassListResponse
+import soia.flower.infra.asvault.models.auth.AsvaultUserpassListResponse
 
 interface UserpassService {
 

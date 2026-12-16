@@ -2,8 +2,8 @@ package soia.flower.domain.service.vault
 
 import soia.flower.domain.service.vault.values.ApplicationCreationNames
 import soia.flower.domain.service.vault.values.ApplicationCreationPolicies
-import soia.flower.infra.asvault.apis.sys.AsvaultPolicyCapability
-import soia.flower.infra.asvault.apis.sys.AsvaultPolicyRecord
+import soia.flower.infra.asvault.models.sys.AsvaultPolicyCapability
+import soia.flower.infra.asvault.models.sys.AsvaultPolicyRecord
 
 class ApplicationHelper {
 

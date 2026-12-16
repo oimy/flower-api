@@ -2,7 +2,7 @@ package soia.flower.domain.service.vault
 
 import org.springframework.stereotype.Service
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.apis.sys.AsvaultPolicyRecord
+import soia.flower.infra.asvault.models.sys.AsvaultPolicyRecord
 
 @Service
 class PolicyServiceImpl(
