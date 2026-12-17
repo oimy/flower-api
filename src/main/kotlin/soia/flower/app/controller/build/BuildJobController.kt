@@ -44,7 +44,7 @@ class BuildJobController(
 
     @PatchMapping("/{srl}/fail")
     @Audited
-    fun error(@PathVariable srl: Long, @RequestBody payload: BuildJobFailPayload) =
+    fun fail(@PathVariable srl: Long, @RequestBody payload: BuildJobFailPayload) =
         buildJobService.fail(srl = srl, reason = payload.reason)
 
 }

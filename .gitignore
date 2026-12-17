@@ -9,7 +9,6 @@
 # Build files
 /target/
 /build/
-!gradle/wrapper/gradle-wrapper.jar
 
 # Gradle
 .gradle
@@ -56,3 +55,4 @@ reports/
 *.swp
 *.tmp
 *.bak
+!gradle/wrapper/gradle-wrapper.jar
