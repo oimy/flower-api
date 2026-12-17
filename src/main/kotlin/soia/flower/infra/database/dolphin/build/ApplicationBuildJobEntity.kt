@@ -26,11 +26,11 @@ class ApplicationBuildJobEntity(
     var imageTag: String,
 
     @Enumerated(value = EnumType.STRING)
-    var step: BuildStep = BuildStep.DOWNLOAD,
+    var step: BuildStep = BuildStep.PENDING,
 
     var message: String? = null,
 
-    var startedAt: LocalDateTime = LocalDateTime.now(),
+    var startedAt: LocalDateTime? = null,
 
     var endedAt: LocalDateTime? = null,
 ) :

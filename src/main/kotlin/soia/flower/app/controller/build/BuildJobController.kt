@@ -21,6 +21,14 @@ class BuildJobController(
     fun findAll(): List<BuildJobPayload> =
         buildJobService.findAllByOrderByModifiedAtDesc().map { BuildJobPayload(it) }
 
+    @GetMapping("/pending")
+    fun getPendingJobs(): List<BuildJobPayload> =
+        buildJobService.getPendingJobs().map { BuildJobPayload(it) }
+
+    @PatchMapping("/{srl}/download")
+    fun download(@PathVariable srl: Long) =
+        buildJobService.download(srl = srl)
+
     @PatchMapping("/{srl}/progress")
     fun progress(@PathVariable srl: Long, @RequestBody payload: BuildJobProgressPayload) =
         buildJobService.progress(srl = srl, step = payload.step, message = payload.message)

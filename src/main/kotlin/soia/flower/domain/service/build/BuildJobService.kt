@@ -9,6 +9,10 @@ interface BuildJobService {
 
     fun findAllByOrderByModifiedAtDesc(): List<BuildJob>
 
+    fun getPendingJobs(): List<BuildJob>
+
+    fun download(srl: Long)
+
     fun progress(srl: Long, step: BuildStep, message: String?)
 
     fun done(srl: Long, message: String)

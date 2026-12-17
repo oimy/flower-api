@@ -11,7 +11,7 @@ data class BuildJob(
     val imageTag: String,
     val step: BuildStep,
     val message: String?,
-    val startedAt: LocalDateTime,
+    val startedAt: LocalDateTime?,
     val endedAt: LocalDateTime?,
 
     override val srl: Long,

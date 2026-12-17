@@ -33,6 +33,20 @@ class BuildJobServiceImpl(
         buildJobRepository.findAllByOrderByModifiedAtDesc()
             .map { BuildJob(it) }
 
+    @Transactional(readOnly = true)
+    override fun getPendingJobs(): List<BuildJob> =
+        buildJobRepository.findAllByStep(BuildStep.PENDING)
+            .map { BuildJob(it) }
+
+    @Transactional
+    override fun download(srl: Long) {
+        val buildJobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(srl)
+            ?: throw EntityNotFoundException()
+
+        buildJobEntity.step = BuildStep.DOWNLOAD
+        buildJobEntity.startedAt = LocalDateTime.now()
+    }
+
     @Transactional
     override fun progress(srl: Long, step: BuildStep, message: String?) {
         val buildJobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(srl)
