@@ -3,6 +3,7 @@ package soia.flower.app.controller.build.payloads
 import io.swagger.v3.oas.annotations.media.Schema
 import soia.flower.app.utils.asOffset
 import soia.flower.domain.service.build.values.BuildJob
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 import soia.flower.infra.database.dolphin.build.enums.BuildStep
 import java.time.OffsetDateTime
 
@@ -13,6 +14,10 @@ data class BuildJobPayload(
     val applicationSrl: Long,
     @field:Schema(description = "Image tag")
     val imageTag: String,
+    @field:Schema(description = "Status")
+    val status: JobStatus,
+    @field:Schema(description = "Reason")
+    val reason: String?,
     @field:Schema(description = "Build step")
     val step: BuildStep,
     @field:Schema(description = "Message")
@@ -21,6 +26,8 @@ data class BuildJobPayload(
     val startedAt: String?,
     @field:Schema(description = "Ended at")
     val endedAt: String?,
+    @field:Schema(description = "Created at")
+    val createdAt: OffsetDateTime,
     @field:Schema(description = "Modified at")
     val modifiedAt: OffsetDateTime,
 ) {
@@ -29,10 +36,13 @@ data class BuildJobPayload(
         srl = job.srl,
         applicationSrl = job.applicationSrl,
         imageTag = job.imageTag,
+        status = job.status,
+        reason = job.reason,
         step = job.step,
         message = job.message,
         startedAt = job.startedAt?.toString(),
         endedAt = job.endedAt?.toString(),
+        createdAt = job.createdAt.asOffset(),
         modifiedAt = job.modifiedAt.asOffset()
     )
 

@@ -26,7 +26,7 @@ class ApplicationBuildJobEntity(
     var imageTag: String,
 
     @Enumerated(value = EnumType.STRING)
-    var step: BuildStep = BuildStep.PENDING,
+    var step: BuildStep = BuildStep.DOWNLOAD,
 
     var message: String? = null,
 

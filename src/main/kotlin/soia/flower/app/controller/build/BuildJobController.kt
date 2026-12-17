@@ -1,7 +1,7 @@
 package soia.flower.app.controller.build
 
 import org.springframework.web.bind.annotation.*
-import soia.flower.app.controller.build.payloads.BuildJobEndPayload
+import soia.flower.app.controller.build.payloads.BuildJobFailPayload
 import soia.flower.app.controller.build.payloads.BuildJobPayload
 import soia.flower.app.controller.build.payloads.BuildJobProgressPayload
 import soia.flower.app.controller.build.payloads.BuildJobSavePayload
@@ -27,24 +27,24 @@ class BuildJobController(
     fun getPendingJobs(): List<BuildJobPayload> =
         buildJobService.getPendingJobs().map { BuildJobPayload(it) }
 
-    @PatchMapping("/{srl}/download")
+    @PatchMapping("/{srl}/start")
     @Audited
-    fun download(@PathVariable srl: Long) =
-        buildJobService.download(srl = srl)
+    fun start(@PathVariable srl: Long) =
+        buildJobService.start(srl = srl)
 
     @PatchMapping("/{srl}/progress")
     @Audited
     fun progress(@PathVariable srl: Long, @RequestBody payload: BuildJobProgressPayload) =
         buildJobService.progress(srl = srl, step = payload.step, message = payload.message)
 
-    @PatchMapping("/{srl}/done")
+    @PatchMapping("/{srl}/success")
     @Audited
-    fun done(@PathVariable srl: Long, @RequestBody payload: BuildJobEndPayload) =
-        buildJobService.done(srl = srl, message = payload.message)
+    fun done(@PathVariable srl: Long) =
+        buildJobService.success(srl = srl)
 
-    @PatchMapping("/{srl}/error")
+    @PatchMapping("/{srl}/fail")
     @Audited
-    fun error(@PathVariable srl: Long, @RequestBody payload: BuildJobEndPayload) =
-        buildJobService.error(srl = srl, message = payload.message)
+    fun error(@PathVariable srl: Long, @RequestBody payload: BuildJobFailPayload) =
+        buildJobService.fail(srl = srl, reason = payload.reason)
 
 }

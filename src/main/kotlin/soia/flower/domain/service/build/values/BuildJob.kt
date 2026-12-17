@@ -1,6 +1,7 @@
 package soia.flower.domain.service.build.values
 
 import soia.flower.domain.service.base.BaseValue
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 import soia.flower.infra.database.dolphin.build.ApplicationBuildJobEntity
 import soia.flower.infra.database.dolphin.build.enums.BuildStep
 import java.time.LocalDateTime
@@ -9,6 +10,8 @@ import java.util.*
 data class BuildJob(
     val applicationSrl: Long,
     val imageTag: String,
+    val status: JobStatus,
+    val reason: String?,
     val step: BuildStep,
     val message: String?,
     val startedAt: LocalDateTime?,
@@ -25,6 +28,8 @@ data class BuildJob(
     constructor(job: ApplicationBuildJobEntity) : this(
         applicationSrl = job.application.srl,
         imageTag = job.imageTag,
+        status = job.status,
+        reason = job.reason,
         step = job.step,
         message = job.message,
         startedAt = job.startedAt,

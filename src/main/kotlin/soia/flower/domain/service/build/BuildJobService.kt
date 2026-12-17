@@ -11,12 +11,12 @@ interface BuildJobService {
 
     fun getPendingJobs(): List<BuildJob>
 
-    fun download(srl: Long)
+    fun start(srl: Long)
 
     fun progress(srl: Long, step: BuildStep, message: String?)
 
-    fun done(srl: Long, message: String)
+    fun success(srl: Long)
 
-    fun error(srl: Long, message: String)
+    fun fail(srl: Long, reason: String)
 
 }

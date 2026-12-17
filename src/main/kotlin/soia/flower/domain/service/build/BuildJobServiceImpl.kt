@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional
 import soia.flower.domain.service.build.values.BuildJob
 import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.application.ApplicationRepository
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 import soia.flower.infra.database.dolphin.build.ApplicationBuildJobEntity
 import soia.flower.infra.database.dolphin.build.ApplicationBuildJobRepository
 import soia.flower.infra.database.dolphin.build.enums.BuildStep
@@ -35,15 +36,16 @@ class BuildJobServiceImpl(
 
     @Transactional(readOnly = true)
     override fun getPendingJobs(): List<BuildJob> =
-        buildJobRepository.findAllByStep(BuildStep.PENDING)
+        buildJobRepository.findAllByStatus(JobStatus.PENDING)
             .map { BuildJob(it) }
 
     @Transactional
-    override fun download(srl: Long) {
+    override fun start(srl: Long) {
         val buildJobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(srl)
             ?: throw EntityNotFoundException()
+        check(buildJobEntity.status == JobStatus.PENDING)
 
-        buildJobEntity.step = BuildStep.DOWNLOAD
+        buildJobEntity.progress()
         buildJobEntity.startedAt = LocalDateTime.now()
     }
 
@@ -57,22 +59,20 @@ class BuildJobServiceImpl(
     }
 
     @Transactional
-    override fun done(srl: Long, message: String) {
+    override fun success(srl: Long) {
         val buildJobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(srl)
             ?: throw EntityNotFoundException()
 
-        buildJobEntity.step = BuildStep.DONE
-        buildJobEntity.message = message
+        buildJobEntity.success()
         buildJobEntity.endedAt = LocalDateTime.now()
     }
 
     @Transactional
-    override fun error(srl: Long, message: String) {
+    override fun fail(srl: Long, reason: String) {
         val buildJobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(srl)
             ?: throw EntityNotFoundException()
 
-        buildJobEntity.step = BuildStep.ERROR
-        buildJobEntity.message = message
+        buildJobEntity.fail(reason)
         buildJobEntity.endedAt = LocalDateTime.now()
     }
 
