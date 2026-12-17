@@ -1,7 +1,7 @@
 package soia.flower.domain.service.application.values
 
 import soia.flower.domain.service.base.BaseValue
-import soia.flower.infra.database.dolphin.build.ApplicationProjectEntity
+import soia.flower.infra.database.dolphin.application.ApplicationProjectEntity
 import java.time.LocalDateTime
 import java.util.*
 

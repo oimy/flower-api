@@ -1,6 +1,7 @@
 package soia.flower.infra.database.dolphin.application.enums
 
 enum class VolumeSourceType {
-    CONFIGMAP,
-    SECRET
+    CONFIG_MAP,
+    SECRET,
+    EMPTY_DIR,
 }

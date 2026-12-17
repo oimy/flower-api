@@ -37,7 +37,8 @@ class ApplicationStudioServiceImpl(
 
             val deploymentEntity: ApplicationDeploymentEntity = deploymentService.save(
                 applicationEntity = applicationEntity,
-                replicaCount = deployment.replicaCount,
+                replicas = deployment.replicas,
+                terminationGracePeriodSeconds = deployment.terminationGracePeriodSeconds,
                 containers = containers
             )
             val volumeEntities: List<ApplicationVolumeEntity> = volumeService.saveAll(

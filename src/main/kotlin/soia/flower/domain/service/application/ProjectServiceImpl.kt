@@ -7,8 +7,8 @@ import soia.flower.domain.service.application.values.Project
 import soia.flower.domain.service.application.values.ProjectSave
 import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.application.ApplicationRepository
-import soia.flower.infra.database.dolphin.build.ApplicationProjectEntity
-import soia.flower.infra.database.dolphin.build.ApplicationProjectRepository
+import soia.flower.infra.database.dolphin.application.ApplicationProjectEntity
+import soia.flower.infra.database.dolphin.application.ApplicationProjectRepository
 
 @Service
 class ProjectServiceImpl(

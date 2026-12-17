@@ -10,7 +10,9 @@ import soia.flower.infra.database.dolphin.base.BaseEntity
  * # application_deployment
  *
  * @property application (application)
- * @property replicaCount replicas count
+ * @property replicas replicas count
+ * @property terminationGracePeriodSeconds termination grace period seconds
+ * @property etcMap etc
  * @throws DataIntegrityViolationException if the application already has a deployment
  */
 @Entity
@@ -20,7 +22,9 @@ class ApplicationDeploymentEntity(
     @JoinColumn(name = "application_srl", updatable = false, nullable = false)
     var application: ApplicationEntity,
 
-    var replicaCount: Int,
+    var replicas: Int,
+
+    var terminationGracePeriodSeconds: Int,
 
     @JdbcTypeCode(value = SqlTypes.JSON)
     var etcMap: Map<String, Any> = mapOf(),

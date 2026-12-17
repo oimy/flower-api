@@ -18,7 +18,8 @@ class DeploymentController(
     fun modify(@PathVariable applicationSrl: Long, @RequestBody deployment: DeploymentModifyPayload) {
         deploymentService.modify(
             applicationSrl = applicationSrl,
-            replicaCount = deployment.replicaCount,
+            replicaCount = deployment.replicas,
+            terminationGracePeriodSeconds = deployment.terminationGracePeriodSeconds,
             etcMap = deployment.etcMap
         )
     }

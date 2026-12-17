@@ -1,7 +1,7 @@
 package soia.flower.app.controller.application.payloads
 
 import io.swagger.v3.oas.annotations.media.Schema
-import soia.flower.infra.database.dolphin.build.enums.SecretFormType
+import soia.flower.infra.database.dolphin.application.enums.SecretFormType
 
 @Schema(description = "Secret storage save information")
 data class SecretStorageSavePayload(

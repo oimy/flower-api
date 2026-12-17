@@ -2,7 +2,7 @@ package soia.flower.domain.service.application.values
 
 import soia.flower.domain.service.base.BaseValue
 import soia.flower.infra.database.dolphin.application.ApplicationSecretStorageEntity
-import soia.flower.infra.database.dolphin.build.enums.SecretFormType
+import soia.flower.infra.database.dolphin.application.enums.SecretFormType
 import java.time.LocalDateTime
 import java.util.*
 

@@ -1,4 +1,4 @@
-package soia.flower.infra.database.dolphin.build.enums
+package soia.flower.infra.database.dolphin.application.enums
 
 enum class SecretFormType {
     JSON,

@@ -1,4 +1,4 @@
-package soia.flower.infra.database.dolphin.build
+package soia.flower.infra.database.dolphin.application
 
 import org.springframework.data.jpa.repository.JpaRepository
 

@@ -5,6 +5,7 @@ import soia.flower.domain.service.application.values.VolumeMount
 
 @Schema(description = "Volume mount information")
 data class VolumeMountPayload(
+    val srl: Long,
     val containerSrl: Long,
     val volumeSrl: Long,
     val path: String,
@@ -12,6 +13,7 @@ data class VolumeMountPayload(
     val readOnly: Boolean,
 ) {
     constructor(mount: VolumeMount) : this(
+        srl = mount.srl,
         containerSrl = mount.containerSrl,
         volumeSrl = mount.volumeSrl,
         path = mount.path,

@@ -12,13 +12,14 @@ interface DeploymentService {
 
     fun save(
         applicationEntity: ApplicationEntity,
-        replicaCount: Int,
+        replicas: Int,
+        terminationGracePeriodSeconds: Int,
         containers: List<ContainerSave>,
     ): ApplicationDeploymentEntity
 
     fun findByApplication(applicationSrl: Long): Deployment
 
-    fun modify(applicationSrl: Long, replicaCount: Int, etcMap: Map<String, Any>)
+    fun modify(applicationSrl: Long, replicaCount: Int, terminationGracePeriodSeconds: Int, etcMap: Map<String, Any>)
 
     fun saveContainer(applicationSrl: Long, deploymentSrl: Long, name: String, image: String)
 

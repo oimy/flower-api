@@ -19,11 +19,15 @@ class DeploymentServiceImpl(
     @Transactional
     override fun save(
         applicationEntity: ApplicationEntity,
-        replicaCount: Int,
+        replicas: Int,
+        terminationGracePeriodSeconds: Int,
         containers: List<ContainerSave>,
     ): ApplicationDeploymentEntity {
         val deploymentEntity = ApplicationDeploymentEntity(
-            application = applicationEntity, replicaCount = replicaCount
+            application = applicationEntity,
+            replicas = replicas,
+            terminationGracePeriodSeconds = terminationGracePeriodSeconds,
+            etcMap = mapOf(),
         )
         val containerEntities = containers.map { container ->
             ApplicationContainerEntity(
@@ -48,12 +52,20 @@ class DeploymentServiceImpl(
             ?: throw EntityNotFoundException()
 
     @Transactional
-    override fun modify(applicationSrl: Long, replicaCount: Int, etcMap: Map<String, Any>) {
+    override fun modify(
+        applicationSrl: Long,
+        replicaCount: Int,
+        terminationGracePeriodSeconds: Int,
+        etcMap: Map<String, Any>,
+    ) {
         val applicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
             ?: throw EntityNotFoundException()
+        val deploymentEntity: ApplicationDeploymentEntity? = applicationEntity.deployment
+        check(deploymentEntity != null) { "Deployment not found" }
 
-        applicationEntity.deployment?.replicaCount = replicaCount
-        applicationEntity.deployment?.etcMap = etcMap
+        deploymentEntity.replicas = replicaCount
+        deploymentEntity.terminationGracePeriodSeconds = terminationGracePeriodSeconds
+        deploymentEntity.etcMap = etcMap
     }
 
     @Transactional

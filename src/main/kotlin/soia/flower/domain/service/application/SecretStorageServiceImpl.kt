@@ -9,7 +9,7 @@ import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.application.ApplicationRepository
 import soia.flower.infra.database.dolphin.application.ApplicationSecretStorageEntity
 import soia.flower.infra.database.dolphin.application.ApplicationSecretStorageRepository
-import soia.flower.infra.database.dolphin.build.enums.SecretFormType
+import soia.flower.infra.database.dolphin.application.enums.SecretFormType
 
 @Service
 class SecretStorageServiceImpl(

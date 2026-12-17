@@ -2,7 +2,7 @@ package soia.flower.infra.database.dolphin.application
 
 import jakarta.persistence.*
 import soia.flower.infra.database.dolphin.base.BaseEntity
-import soia.flower.infra.database.dolphin.build.enums.SecretFormType
+import soia.flower.infra.database.dolphin.application.enums.SecretFormType
 
 /**
  * # application_secret_storage
@@ -23,6 +23,7 @@ class ApplicationSecretStorageEntity(
 
     var sourcePath: String,
 
+    @Enumerated(value = EnumType.STRING)
     var formType: SecretFormType,
 ) :
     BaseEntity()

@@ -1,7 +1,7 @@
 package soia.flower.domain.service.application
 
 import soia.flower.domain.service.application.values.SecretStorage
-import soia.flower.infra.database.dolphin.build.enums.SecretFormType
+import soia.flower.infra.database.dolphin.application.enums.SecretFormType
 
 interface SecretStorageService {
 

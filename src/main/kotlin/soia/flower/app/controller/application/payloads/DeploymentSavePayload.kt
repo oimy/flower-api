@@ -6,6 +6,9 @@ import jakarta.validation.constraints.Min
 data class DeploymentModifyPayload(
     @field:Schema(description = "Replica count", example = "1")
     @field:Min(1)
-    val replicaCount: Int,
+    val replicas: Int,
+    @field:Schema(description = "Termination grace period seconds", example = "30")
+    val terminationGracePeriodSeconds: Int,
+    @field:Schema(description = "Other settings map")
     val etcMap: Map<String, Any>,
 )

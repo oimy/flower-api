@@ -6,7 +6,8 @@ import java.time.LocalDateTime
 import java.util.*
 
 data class Deployment(
-    val replicaCount: Int,
+    val replicas: Int,
+    val terminationGracePeriodSeconds: Int,
     val etcMap: Map<String, Any>,
 
     override val srl: Long,
@@ -18,7 +19,8 @@ data class Deployment(
     BaseValue {
 
     constructor(deployment: ApplicationDeploymentEntity) : this(
-        replicaCount = deployment.replicaCount,
+        replicas = deployment.replicas,
+        terminationGracePeriodSeconds = deployment.terminationGracePeriodSeconds,
         etcMap = deployment.etcMap,
 
         srl = deployment.srl,

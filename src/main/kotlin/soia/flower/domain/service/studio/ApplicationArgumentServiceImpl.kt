@@ -45,7 +45,10 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
             LabelSave.ofService(field = "app.kubernetes.io/component", value = component),
         )
 
-        val deployment = DeploymentSave(replicaCount = replicaCount)
+        val deployment = DeploymentSave(
+            replicas = replicaCount,
+            terminationGracePeriodSeconds = 60
+        )
         val containers = listOf(
             ContainerSave(
                 name = name,

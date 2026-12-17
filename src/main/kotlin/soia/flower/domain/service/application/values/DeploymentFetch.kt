@@ -6,7 +6,8 @@ import java.time.LocalDateTime
 import java.util.*
 
 data class DeploymentFetch(
-    val replicaCount: Int,
+    val replicas: Int,
+    val terminationGracePeriodSeconds: Int,
     val etcMap: Map<String, Any>,
 
     val containers: List<Container>,
@@ -20,7 +21,8 @@ data class DeploymentFetch(
     BaseValue {
 
     constructor(deployment: ApplicationDeploymentEntity) : this(
-        replicaCount = deployment.replicaCount,
+        replicas = deployment.replicas,
+        terminationGracePeriodSeconds = deployment.terminationGracePeriodSeconds,
         etcMap = deployment.etcMap,
 
         containers = deployment.containers.map { Container(it) },
