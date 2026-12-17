@@ -2,10 +2,11 @@ package soia.flower.app.controller.application
 
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.tags.Tag
-import jakarta.persistence.EntityNotFoundException
 import org.springframework.web.bind.annotation.*
-import soia.flower.app.controller.application.payloads.*
-import soia.flower.domain.service.application.*
+import soia.flower.app.controller.application.payloads.ApplicationCreatePayload
+import soia.flower.app.controller.application.payloads.ApplicationFetchPayload
+import soia.flower.app.controller.application.payloads.ApplicationPayload
+import soia.flower.domain.service.application.ApplicationService
 import soia.flower.domain.service.studio.ApplicationArgumentService
 import soia.flower.domain.service.studio.ApplicationStudioService
 import soia.flower.domain.service.studio.values.ApplicationCreation
@@ -49,6 +50,11 @@ class ApplicationController(
     @Operation(summary = "Find application by SRL", description = "Retrieves a single application by its serial number")
     fun findBySrl(@PathVariable applicationSrl: Long): ApplicationFetchPayload =
         ApplicationFetchPayload(applicationService.findBySrlFetch(applicationSrl))
+
+    @GetMapping("/name")
+    @Operation(summary = "Find application by name", description = "Retrieves a single application by its name")
+    fun findByName(@RequestParam name: String): ApplicationFetchPayload =
+        ApplicationFetchPayload(applicationService.findByNameFetch(name))
 
     @DeleteMapping("/{applicationSrl}")
     @Audited

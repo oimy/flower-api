@@ -33,7 +33,13 @@ class ApplicationServiceImpl(
 
     @Transactional(readOnly = true)
     override fun findBySrlFetch(srl: Long): ApplicationFetch =
-        applicationRepository.findBySrlFetchEager(srl)?.let { ApplicationFetch(it) } ?: throw EntityNotFoundException()
+        applicationRepository.findBySrlFetchEager(srl)?.let { ApplicationFetch(it) }
+            ?: throw EntityNotFoundException()
+
+    @Transactional(readOnly = true)
+    override fun findByNameFetch(name: String): ApplicationFetch =
+        applicationRepository.findByNameFetchEager(name)?.let { ApplicationFetch(it) }
+            ?: throw EntityNotFoundException()
 
     @Transactional
     override fun delete(srl: Long) {

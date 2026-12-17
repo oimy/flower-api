@@ -12,6 +12,8 @@ interface ApplicationService {
 
     fun findBySrlFetch(srl: Long): ApplicationFetch
 
+    fun findByNameFetch(name: String): ApplicationFetch
+
     fun delete(srl: Long)
 
 }
