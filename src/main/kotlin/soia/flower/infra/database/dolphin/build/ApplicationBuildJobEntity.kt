@@ -30,7 +30,7 @@ class ApplicationBuildJobEntity(
 
     var message: String? = null,
 
-    var startedAt: LocalDateTime? = null,
+    var startedAt: LocalDateTime = LocalDateTime.now(),
 
     var endedAt: LocalDateTime? = null,
 ) :

@@ -4,5 +4,6 @@ enum class BuildStep {
     DOWNLOAD,
     BUILD,
     PUSH,
-    DONE
+    DONE,
+    ERROR
 }
