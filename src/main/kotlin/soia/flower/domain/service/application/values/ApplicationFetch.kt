@@ -12,7 +12,7 @@ data class ApplicationFetch(
     val version: String,
 
     val labels: List<Label>,
-    val deployment: DeploymentFetch?,
+    val deployment: DeploymentFetch,
     val volumes: List<VolumeFetch>,
     val services: List<Service>,
     val environments: List<Environment>,
@@ -34,7 +34,7 @@ data class ApplicationFetch(
         version = application.version,
 
         labels = application.labels.map { Label(it) },
-        deployment = application.deployment?.let { DeploymentFetch(it) },
+        deployment = DeploymentFetch(application.deployment!!),
         volumes = application.volumes.map { VolumeFetch(it) },
         services = application.services.map { Service(it) },
         environments = application.environments.map { Environment(it) },

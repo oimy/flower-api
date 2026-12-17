@@ -8,7 +8,7 @@ import soia.flower.infra.database.auditor.annotations.Audited
 
 @RestController
 @RequestMapping("/applications")
-class SecretController(
+class SecretStorageController(
     private val secretStorageService: SecretStorageService,
 ) {
 

@@ -17,7 +17,7 @@ data class ApplicationFetchPayload(
     @field:Schema(description = "Labels")
     val labels: List<LabelPayload>,
     @field:Schema(description = "Deployment details")
-    val deployment: DeploymentFetchPayload?,
+    val deployment: DeploymentFetchPayload,
     @field:Schema(description = "Volumes")
     val volumes: List<VolumeFetchPayload>,
     @field:Schema(description = "Services")
@@ -38,7 +38,7 @@ data class ApplicationFetchPayload(
         comment = app.comment,
         version = app.version,
         labels = app.labels.map { LabelPayload(it) },
-        deployment = app.deployment?.let { DeploymentFetchPayload(it) },
+        deployment = DeploymentFetchPayload(app.deployment),
         volumes = app.volumes.map { VolumeFetchPayload(it) },
         services = app.services.map { ServicePayload(it) },
         environments = app.environments.map { EnvironmentPayload(it) },
