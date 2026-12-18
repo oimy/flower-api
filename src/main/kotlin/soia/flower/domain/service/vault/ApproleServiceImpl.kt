@@ -27,6 +27,21 @@ class ApproleServiceImpl(
             .execute()
     }
 
+    override fun unwrapSecretId(wrappedSecretId: String): String =
+        asvaultClient.approle
+            .unwrapSecretId(
+                wrappedSecretId = wrappedSecretId,
+                token = tokenService.getOrThrows(),
+            )
+            .execute()
+            .data.secretId
+
+    override fun login(roleId: String, secretId: String): String =
+        asvaultClient.approle
+            .login(roleId = roleId, secretId = secretId)
+            .execute()
+            .auth.clientToken
+
     override fun getRoleId(name: String): AsvaultApproleReadRoleIdResponse =
         asvaultClient.approle
             .readRoleId(roleName = name, token = tokenService.getOrThrows())
@@ -39,7 +54,6 @@ class ApproleServiceImpl(
                 roleName = name,
                 token = tokenService.getOrThrows(),
                 ttl = 600,
-                numUses = 1
             )
             .execute()
 

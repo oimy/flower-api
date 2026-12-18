@@ -30,6 +30,12 @@ class BuildJobServiceImpl(
     }
 
     @Transactional(readOnly = true)
+    override fun findBySrl(srl: Long): BuildJob =
+        buildJobRepository.findByIdOrNull(srl)
+            ?.let { BuildJob(it) }
+            ?: throw EntityNotFoundException()
+
+    @Transactional(readOnly = true)
     override fun findAllByOrderByModifiedAtDesc(): List<BuildJob> =
         buildJobRepository.findAllByOrderByModifiedAtDesc()
             .map { BuildJob(it) }

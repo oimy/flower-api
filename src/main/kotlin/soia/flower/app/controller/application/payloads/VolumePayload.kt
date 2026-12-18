@@ -9,14 +9,16 @@ data class VolumePayload(
     val srl: Long,
     val name: String,
     val sourceType: VolumeSourceType,
-    val source: String,
+    val sourceName: String,
+    val sourceKey: String,
 ) {
 
     constructor(volume: Volume) : this(
         srl = volume.srl,
         name = volume.name,
         sourceType = volume.sourceType,
-        source = volume.source,
+        sourceName = volume.sourceName,
+        sourceKey = volume.sourceKey,
     )
 
 }

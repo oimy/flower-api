@@ -6,10 +6,17 @@ import soia.flower.infra.database.dolphin.application.enums.VolumeSourceType
 
 @Schema(description = "Volume information")
 data class VolumeFetchPayload(
+    @field:Schema(description = "Volume srl")
     val srl: Long,
+    @field:Schema(description = "Volume name")
     val name: String,
+    @field:Schema(description = "Volume source type")
     val sourceType: VolumeSourceType,
-    val source: String,
+    @field:Schema(description = "Volume source name")
+    val sourceName: String,
+    @field:Schema(description = "Volume source key")
+    val sourceKey: String,
+    @field:Schema(description = "Volume mounts")
     val mounts: List<VolumeMountPayload>,
 ) {
 
@@ -17,7 +24,8 @@ data class VolumeFetchPayload(
         srl = volume.srl,
         name = volume.name,
         sourceType = volume.sourceType,
-        source = volume.source,
+        sourceName = volume.sourceName,
+        sourceKey = volume.sourceKey,
         mounts = volume.mounts.map { VolumeMountPayload(it) }
     )
 

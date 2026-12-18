@@ -9,7 +9,8 @@ import java.util.*
 data class VolumeFetch(
     val name: String,
     val sourceType: VolumeSourceType,
-    val source: String,
+    val sourceName: String,
+    val sourceKey: String,
 
     val mounts: List<VolumeMount>,
 
@@ -24,7 +25,8 @@ data class VolumeFetch(
     constructor(volume: ApplicationVolumeEntity) : this(
         name = volume.name,
         sourceType = volume.sourceType,
-        source = volume.source,
+        sourceName = volume.sourceName,
+        sourceKey = volume.sourceKey,
 
         mounts = volume.mounts.map { VolumeMount(it) },
 

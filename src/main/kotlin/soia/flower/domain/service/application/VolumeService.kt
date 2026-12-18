@@ -10,11 +10,18 @@ interface VolumeService {
 
     fun saveAll(applicationEntity: ApplicationEntity, volumes: List<VolumeSave>): List<ApplicationVolumeEntity>
 
-    fun save(applicationSrl: Long, name: String, sourceType: VolumeSourceType, source: String)
+    fun save(applicationSrl: Long, name: String, sourceType: VolumeSourceType, sourceName: String, sourceKey: String)
 
     fun findAllByApplication(applicationSrl: Long): List<Volume>
 
-    fun modify(applicationSrl: Long, volumeSrl: Long, name: String, sourceType: VolumeSourceType, source: String)
+    fun modify(
+        applicationSrl: Long,
+        volumeSrl: Long,
+        name: String,
+        sourceType: VolumeSourceType,
+        sourceName: String,
+        sourceKey: String,
+    )
 
     fun delete(applicationSrl: Long, volumeSrl: Long)
 

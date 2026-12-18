@@ -23,6 +23,10 @@ class BuildJobController(
     fun findAll(): List<BuildJobPayload> =
         buildJobService.findAllByOrderByModifiedAtDesc().map { BuildJobPayload(it) }
 
+    @GetMapping("/{srl}")
+    fun findBySrl(@PathVariable srl: Long): BuildJobPayload =
+        BuildJobPayload(job = buildJobService.findBySrl(srl))
+
     @GetMapping("/pending")
     fun getPendingJobs(): List<BuildJobPayload> =
         buildJobService.getPendingJobs().map { BuildJobPayload(it) }

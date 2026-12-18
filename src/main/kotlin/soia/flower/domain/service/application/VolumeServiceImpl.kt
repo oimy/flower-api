@@ -28,7 +28,8 @@ class VolumeServiceImpl(
                 application = applicationEntity,
                 name = volume.name,
                 sourceType = volume.sourceType,
-                source = volume.source
+                sourceName = volume.sourceName,
+                sourceKey = volume.sourceKey,
             )
         }
         return volumeRepository.saveAll(volumeEntities)
@@ -39,7 +40,8 @@ class VolumeServiceImpl(
         applicationSrl: Long,
         name: String,
         sourceType: VolumeSourceType,
-        source: String,
+        sourceName: String,
+        sourceKey: String,
     ) {
         val applicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
             ?: throw EntityNotFoundException()
@@ -48,7 +50,8 @@ class VolumeServiceImpl(
             application = applicationEntity,
             name = name,
             sourceType = sourceType,
-            source = source
+            sourceName = sourceName,
+            sourceKey = sourceKey,
         )
         volumeRepository.save(volumeEntity)
     }
@@ -65,7 +68,8 @@ class VolumeServiceImpl(
         volumeSrl: Long,
         name: String,
         sourceType: VolumeSourceType,
-        source: String,
+        sourceName: String,
+        sourceKey: String,
     ) {
         val applicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
             ?: throw EntityNotFoundException()
@@ -74,7 +78,8 @@ class VolumeServiceImpl(
 
         volumeEntity.name = name
         volumeEntity.sourceType = sourceType
-        volumeEntity.source = source
+        volumeEntity.sourceName = sourceName
+        volumeEntity.sourceKey = sourceKey
     }
 
     @Transactional

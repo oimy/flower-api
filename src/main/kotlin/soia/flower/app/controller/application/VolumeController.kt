@@ -19,7 +19,13 @@ class VolumeController(
     @Audited
     @Operation(summary = "Update volumes", description = "Updates all volumes for an application")
     fun save(@PathVariable applicationSrl: Long, @RequestBody volume: VolumeSavePayload) {
-        volumeService.save(applicationSrl, name = volume.name, sourceType = volume.sourceType, source = volume.source)
+        volumeService.save(
+            applicationSrl,
+            name = volume.name,
+            sourceType = volume.sourceType,
+            sourceName = volume.sourceName,
+            sourceKey = volume.sourceKey
+        )
     }
 
     @GetMapping("/{applicationSrl}/volumes")

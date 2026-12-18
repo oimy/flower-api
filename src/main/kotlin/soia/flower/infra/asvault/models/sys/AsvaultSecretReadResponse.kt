@@ -13,7 +13,7 @@ data class AsvaultSecretReadResponse(
 
     data class SecretMetadata(
         val createdTime: OffsetDateTime,
-        val customMetadata: Map<String, String>,
+        val customMetadata: Map<String, String>?,
         val deletionTime: String,
         val destroyed: Boolean,
         val version: Int,

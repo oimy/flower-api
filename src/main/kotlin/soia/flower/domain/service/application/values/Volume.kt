@@ -9,7 +9,8 @@ import java.util.*
 data class Volume(
     val name: String,
     val sourceType: VolumeSourceType,
-    val source: String,
+    val sourceName: String,
+    val sourceKey: String,
 
     override val srl: Long,
     override val createdBy: UUID,
@@ -22,7 +23,8 @@ data class Volume(
     constructor(volume: ApplicationVolumeEntity) : this(
         name = volume.name,
         sourceType = volume.sourceType,
-        source = volume.source,
+        sourceName = volume.sourceName,
+        sourceKey = volume.sourceKey,
 
         srl = volume.srl,
         createdBy = volume.createdBy,

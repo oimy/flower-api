@@ -1,0 +1,22 @@
+package soia.flower.domain.service.deploy
+
+import soia.flower.domain.service.deploy.values.DeployJob
+import soia.flower.infra.database.dolphin.deploy.enums.DeployStep
+
+interface DeployJobService {
+
+    fun save(buildJobSrl: Long, applicationSrl: Long, roleId: String, secretId: String)
+
+    fun findAllByOrderByModifiedAtDesc(): List<DeployJob>
+
+    fun getPendingJobs(): List<DeployJob>
+
+    fun start(srl: Long)
+
+    fun progress(srl: Long, step: DeployStep, message: String?)
+
+    fun success(srl: Long)
+
+    fun fail(srl: Long, reason: String)
+
+}

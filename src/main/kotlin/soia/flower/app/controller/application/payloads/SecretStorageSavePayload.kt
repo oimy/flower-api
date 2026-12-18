@@ -8,7 +8,9 @@ data class SecretStorageSavePayload(
     @field:Schema(description = "Secret name")
     val name: String,
     @field:Schema(description = "Secret storage source path")
-    val sourcePath: String,
+    val path: String,
+    @field:Schema(description = "Secret file name")
+    val fileName: String,
     @field:Schema(description = "Secret data form type")
     val formType: SecretFormType,
 )

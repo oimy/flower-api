@@ -3,10 +3,7 @@ package soia.flower.infra.asvault.apis.auth
 import org.springframework.http.HttpMethod
 import soia.flower.infra.asvault.AsvaultApi
 import soia.flower.infra.asvault.AsvaultClient
-import soia.flower.infra.asvault.models.auth.AsvaultApproleGenerateSecretIdResponse
-import soia.flower.infra.asvault.models.auth.AsvaultApproleListResponse
-import soia.flower.infra.asvault.models.auth.AsvaultApproleReadResponse
-import soia.flower.infra.asvault.models.auth.AsvaultApproleReadRoleIdResponse
+import soia.flower.infra.asvault.models.auth.*
 
 class AsvaultApprole(client: AsvaultClient) : AsvaultApi(client) {
 
@@ -58,14 +55,31 @@ class AsvaultApprole(client: AsvaultClient) : AsvaultApi(client) {
         .token(token)
         .build()
 
-    fun generateWrappedSecretId(roleName: String, ttl: Int, numUses: Int, token: String) = request(
+    fun generateWrappedSecretId(roleName: String, ttl: Int, token: String) = request(
         method = HttpMethod.POST,
         path = "/auth/approle/role/$roleName/secret-id",
         responseType = AsvaultApproleGenerateSecretIdResponse::class
     )
-        .body("ttl", ttl)
-        .body("num_uses", numUses)
+        .header("X-Vault-Wrap-TTL", ttl.toString())
         .token(token)
+        .build()
+
+    fun unwrapSecretId(wrappedSecretId: String, token: String) = request(
+        method = HttpMethod.POST,
+        path = "/sys/wrapping/unwrap",
+        responseType = AsvaultUnwrapSecretIdResponse::class
+    )
+        .body("token", wrappedSecretId)
+        .token(token)
+        .build()
+
+    fun login(roleId: String, secretId: String) = request(
+        method = HttpMethod.POST,
+        path = "/auth/approle/login",
+        responseType = AsvaultApproleLoginResponse::class
+    )
+        .body("role_id", roleId)
+        .body("secret_id", secretId)
         .build()
 
 }

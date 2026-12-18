@@ -11,7 +11,9 @@ data class SecretStoragePayload(
     @field:Schema(description = "Secret name")
     val name: String,
     @field:Schema(description = "Secret source path")
-    val sourcePath: String,
+    val path: String,
+    @field:Schema(description = "Secret file name")
+    val fileName: String,
     @field:Schema(description = "Secret form type")
     val formType: SecretFormType,
 ) {
@@ -19,7 +21,8 @@ data class SecretStoragePayload(
     constructor(secret: SecretStorage) : this(
         srl = secret.srl,
         name = secret.name,
-        sourcePath = secret.sourcePath,
+        path = secret.path,
+        fileName = secret.fileName,
         formType = secret.formType
     )
 

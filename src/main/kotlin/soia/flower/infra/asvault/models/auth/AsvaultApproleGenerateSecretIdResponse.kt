@@ -1,18 +1,21 @@
 package soia.flower.infra.asvault.models.auth
 
 data class AsvaultApproleGenerateSecretIdResponse(
-    val auth: Any?,
-    val warnings: Any?,
-    val wrapInfo: Any?,
-    val data: SecretId,
-    val leaseDuration: Int,
-    val renewable: Boolean,
+    val requestId: String,
     val leaseId: String,
+    val renewable: Boolean,
+    val data: Any?,
+    val wrapInfo: WrappedSecretId,
+    val warnings: Any?,
+    val auth: Any?,
+    val mountType: String,
 ) {
-    data class SecretId(
-        val secretId: String,
-        val secretIdAccessor: String,
-        val secretIdTtl: Int,
-        val secretIdNumUses: Int,
+    data class WrappedSecretId(
+        val token: String,
+        val accessor: String,
+        val ttl: Int,
+        val creationTime: String,
+        val creationPath: String,
+        val wrappedAccessor: String,
     )
 }

@@ -9,7 +9,8 @@ import java.util.*
 data class SecretStorage(
     val applicationSrl: Long,
     val name: String,
-    val sourcePath: String,
+    val path: String,
+    val fileName: String,
     val formType: SecretFormType,
 
     override val srl: Long,
@@ -23,7 +24,8 @@ data class SecretStorage(
     constructor(secretStorage: ApplicationSecretStorageEntity) : this(
         applicationSrl = secretStorage.application.srl,
         name = secretStorage.name,
-        sourcePath = secretStorage.sourcePath,
+        path = secretStorage.path,
+        fileName = secretStorage.fileName,
         formType = secretStorage.formType,
 
         srl = secretStorage.srl,

@@ -22,7 +22,8 @@ class SecretStorageServiceImpl(
     override fun save(
         applicationSrl: Long,
         name: String,
-        sourcePath: String,
+        path: String,
+        fileName: String,
         formType: SecretFormType,
     ) {
         val applicationEntity: ApplicationEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
@@ -31,7 +32,8 @@ class SecretStorageServiceImpl(
         val secretEntity = ApplicationSecretStorageEntity(
             application = applicationEntity,
             name = name,
-            sourcePath = sourcePath,
+            path = path,
+            fileName = fileName,
             formType = formType,
         )
         secretStorageRepository.save(secretEntity)
@@ -50,14 +52,16 @@ class SecretStorageServiceImpl(
     override fun modify(
         srl: Long,
         name: String,
-        sourcePath: String,
+        path: String,
+        fileName: String,
         formType: SecretFormType,
     ) {
         val secretStorageEntity: ApplicationSecretStorageEntity = secretStorageRepository.findByIdOrNull(srl)
             ?: throw EntityNotFoundException()
 
         secretStorageEntity.name = name
-        secretStorageEntity.sourcePath = sourcePath
+        secretStorageEntity.path = path
+        secretStorageEntity.fileName = fileName
         secretStorageEntity.formType = formType
     }
 

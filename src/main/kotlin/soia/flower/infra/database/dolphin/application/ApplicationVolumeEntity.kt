@@ -10,7 +10,8 @@ import soia.flower.infra.database.dolphin.base.BaseEntity
  * @property application (application)
  * @property name name
  * @property sourceType source type
- * @property source source value
+ * @property sourceName source name
+ * @property sourceKey source key
  */
 @Entity
 @Table(name = "application_volume")
@@ -24,7 +25,9 @@ class ApplicationVolumeEntity(
     @Enumerated(value = EnumType.STRING)
     var sourceType: VolumeSourceType,
 
-    var source: String,
+    var sourceName: String,
+
+    var sourceKey: String,
 ) :
     BaseEntity() {
 

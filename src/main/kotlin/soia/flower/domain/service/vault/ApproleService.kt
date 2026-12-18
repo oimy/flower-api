@@ -23,4 +23,8 @@ interface ApproleService {
 
     fun generateWrappedSecretId(name: String): AsvaultApproleGenerateSecretIdResponse
 
+    fun login(roleId: String, secretId: String): String
+
+    fun unwrapSecretId(wrappedSecretId: String): String
+
 }

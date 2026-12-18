@@ -9,7 +9,7 @@ import soia.flower.infra.database.dolphin.application.enums.SecretFormType
  *
  * @property application (application)
  * @property name secret name
- * @property sourcePath path to secret source
+ * @property path path to secret source
  * @property formType secret form type
  */
 @Entity
@@ -21,7 +21,9 @@ class ApplicationSecretStorageEntity(
 
     var name: String,
 
-    var sourcePath: String,
+    var path: String,
+
+    var fileName: String,
 
     @Enumerated(value = EnumType.STRING)
     var formType: SecretFormType,

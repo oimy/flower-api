@@ -20,7 +20,7 @@ class ApplicationHelper {
 
         fun getCreationPolicies(applicationName: String, secretPath: String) =
             ApplicationCreationPolicies(
-                approleId = createApproleIdPolicyRecords(approleName = applicationName),
+                approleId = createApproleIdPolicyRecords(approleName = "$applicationName-app"),
                 secretMetadata = createSecretMetadataPolicyRecords(name = applicationName),
                 secretReader = createSecretReaderPolicyRecords(secretPath = secretPath),
                 secretWriter = createSecretWriterPolicyRecords(secretPath = secretPath),

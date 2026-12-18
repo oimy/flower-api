@@ -20,7 +20,8 @@ class SecretStorageController(
         secretStorageService.save(
             applicationSrl,
             name = storage.name,
-            sourcePath = storage.sourcePath,
+            path = storage.path,
+            fileName = storage.fileName,
             formType = storage.formType
         )
     }
