@@ -37,6 +37,8 @@ class ApplicationController(
             projectOwner = application.projectOwner,
             projectBranch = application.projectBranch,
             dockerfilePath = application.dockerfilePath,
+            entrypoints = application.entrypoints,
+            args = application.args
         )
         studioService.create(creation)
     }

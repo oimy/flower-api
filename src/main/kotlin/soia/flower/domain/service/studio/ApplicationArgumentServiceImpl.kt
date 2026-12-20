@@ -22,6 +22,8 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
         projectOwner: String,
         projectBranch: String,
         dockerfilePath: String,
+        entrypoints: List<String>,
+        args: List<String>,
     ): ApplicationCreation {
         val nameParts = name.split("-")
         val component: String = if (nameParts.size > 1) nameParts.last() else ""
@@ -54,8 +56,8 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
                 name = name,
                 image = image,
                 imagePullPolicy = ImagePullPolicy.IF_NOT_PRESENT,
-                entrypoints = emptyList(),
-                args = emptyList(),
+                entrypoints = entrypoints,
+                args = args,
                 resourceMap = mapOf(),
                 probeMap = mapOf(),
                 etcMap = mapOf()

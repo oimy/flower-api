@@ -48,4 +48,10 @@ data class ApplicationCreatePayload(
     @field:Schema(description = "Path to the Dockerfile", example = "./Dockerfile")
     @field:NotBlank
     val dockerfilePath: String,
+
+    @field:Schema(description = "Environment variables", example = "[\"java\"]")
+    val entrypoints: List<String> = emptyList(),
+
+    @field:Schema(description = "Arguments", example = "[\"-jar\", \"app.jar\"]")
+    val args: List<String> = emptyList(),
 )
