@@ -43,8 +43,8 @@ class DeployJobServiceImpl(
         deployJobRepository.findAllByOrderByModifiedAtDesc().map { DeployJob(it) }
 
     @Transactional(readOnly = true)
-    override fun getPendingJobs(): List<DeployJob> =
-        deployJobRepository.findAllByStatus(JobStatus.PENDING).map { DeployJob(it) }
+    override fun findAllByStatus(status: JobStatus): List<DeployJob> =
+        deployJobRepository.findAllByStatus(status).map { DeployJob(it) }
 
     @Transactional
     override fun start(srl: Long) {

@@ -1,6 +1,7 @@
 package soia.flower.domain.service.build
 
 import soia.flower.domain.service.build.values.BuildJob
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 import soia.flower.infra.database.dolphin.build.enums.BuildStep
 
 interface BuildJobService {
@@ -11,7 +12,7 @@ interface BuildJobService {
 
     fun findAllByOrderByModifiedAtDesc(): List<BuildJob>
 
-    fun getPendingJobs(): List<BuildJob>
+    fun findAllByStatus(status: JobStatus): List<BuildJob>
 
     fun start(srl: Long)
 

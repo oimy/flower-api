@@ -1,6 +1,7 @@
 package soia.flower.domain.service.deploy
 
 import soia.flower.domain.service.deploy.values.DeployJob
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 import soia.flower.infra.database.dolphin.deploy.enums.DeployStep
 
 interface DeployJobService {
@@ -9,7 +10,7 @@ interface DeployJobService {
 
     fun findAllByOrderByModifiedAtDesc(): List<DeployJob>
 
-    fun getPendingJobs(): List<DeployJob>
+    fun findAllByStatus(status: JobStatus): List<DeployJob>
 
     fun start(srl: Long)
 

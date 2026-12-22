@@ -41,8 +41,8 @@ class BuildJobServiceImpl(
             .map { BuildJob(it) }
 
     @Transactional(readOnly = true)
-    override fun getPendingJobs(): List<BuildJob> =
-        buildJobRepository.findAllByStatus(JobStatus.PENDING)
+    override fun findAllByStatus(status: JobStatus): List<BuildJob> =
+        buildJobRepository.findAllByStatus(status)
             .map { BuildJob(it) }
 
     @Transactional

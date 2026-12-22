@@ -7,6 +7,7 @@ import soia.flower.app.controller.build.payloads.BuildJobProgressPayload
 import soia.flower.app.controller.build.payloads.BuildJobSavePayload
 import soia.flower.domain.service.build.BuildJobService
 import soia.flower.infra.database.auditor.annotations.Audited
+import soia.flower.infra.database.dolphin.base.enums.JobStatus
 
 @RestController
 @RequestMapping("/build/jobs")
@@ -29,7 +30,11 @@ class BuildJobController(
 
     @GetMapping("/pending")
     fun getPendingJobs(): List<BuildJobPayload> =
-        buildJobService.getPendingJobs().map { BuildJobPayload(it) }
+        buildJobService.findAllByStatus(status = JobStatus.PENDING).map { BuildJobPayload(it) }
+
+    @GetMapping("/progress")
+    fun getProgressJobs(): List<BuildJobPayload> =
+        buildJobService.findAllByStatus(status = JobStatus.PROGRESS).map { BuildJobPayload(it) }
 
     @PatchMapping("/{srl}/start")
     @Audited
