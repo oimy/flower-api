@@ -4,4 +4,5 @@ enum class VolumeSourceType {
     CONFIG_MAP,
     SECRET,
     EMPTY_DIR,
+    PERSISTENT_VOLUME_CLAIM
 }
