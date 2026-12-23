@@ -6,6 +6,7 @@ import soia.flower.app.controller.build.payloads.BuildJobPayload
 import soia.flower.app.controller.build.payloads.BuildJobProgressPayload
 import soia.flower.app.controller.build.payloads.BuildJobSavePayload
 import soia.flower.domain.service.build.BuildJobService
+import soia.flower.domain.service.build.BuildService
 import soia.flower.infra.database.auditor.annotations.Audited
 import soia.flower.infra.database.dolphin.base.enums.JobStatus
 
@@ -13,12 +14,13 @@ import soia.flower.infra.database.dolphin.base.enums.JobStatus
 @RequestMapping("/build/jobs")
 class BuildJobController(
     private val buildJobService: BuildJobService,
+    private val buildService: BuildService,
 ) {
 
     @PostMapping
     @Audited
     fun save(@RequestBody payload: BuildJobSavePayload) =
-        BuildJobPayload(job = buildJobService.save(payload.applicationSrl, payload.imageTag))
+        BuildJobPayload(job = buildService.create(payload.applicationSrl, payload.imageTag))
 
     @GetMapping
     fun findAll(): List<BuildJobPayload> =

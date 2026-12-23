@@ -6,6 +6,7 @@ import soia.flower.app.controller.deploy.payloads.DeployJobPayload
 import soia.flower.app.controller.deploy.payloads.DeployJobProgressPayload
 import soia.flower.app.controller.deploy.payloads.DeployJobSavePayload
 import soia.flower.domain.service.deploy.DeployJobService
+import soia.flower.domain.service.deploy.DeployService
 import soia.flower.infra.database.auditor.annotations.Audited
 import soia.flower.infra.database.dolphin.base.enums.JobStatus
 
@@ -13,12 +14,13 @@ import soia.flower.infra.database.dolphin.base.enums.JobStatus
 @RequestMapping("/deploy/jobs")
 class DeployJobController(
     private val deployJobService: DeployJobService,
+    private val deployService: DeployService,
 ) {
 
     @PostMapping
     @Audited
-    fun save(@RequestBody job: DeployJobSavePayload) {
-        deployJobService.save(
+    fun create(@RequestBody job: DeployJobSavePayload) {
+        deployService.create(
             buildJobSrl = job.buildJobSrl,
             applicationSrl = job.applicationSrl,
             roleId = job.roleId,

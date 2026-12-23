@@ -30,3 +30,8 @@ server:
 
 asvault:
   url: https://localhost:31301
+
+airflow:
+  url: https://airflow.soia.asia
+  username: flowerapi
+  password: 1234

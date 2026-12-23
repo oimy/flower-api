@@ -16,7 +16,7 @@ import java.nio.charset.StandardCharsets
 import kotlin.reflect.KClass
 
 @Component
-class AsvaultClient(private val restClient: RestClient) {
+class AsvaultClient(private val asvaultRestClient: RestClient) {
 
     companion object : Logging()
 
@@ -34,7 +34,7 @@ class AsvaultClient(private val restClient: RestClient) {
         bodyMap: Map<String, Any>,
         headersMap: Map<String, String>,
     ): R {
-        val baseSpec = restClient.method(method)
+        val baseSpec = asvaultRestClient.method(method)
             .uri { uriBuilder ->
                 uriBuilder.path(path)
                 queryMap.forEach { (key, value) ->
