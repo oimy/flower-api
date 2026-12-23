@@ -11,6 +11,10 @@ class DeployServiceImpl(
 ) :
     DeployService {
 
+    companion object {
+        private const val DAG_ID = "deploy_application_v1"
+    }
+
     @Transactional
     override fun create(
         buildJobSrl: Long,
@@ -19,7 +23,7 @@ class DeployServiceImpl(
         secretId: String,
     ) {
         deployJobService.save(buildJobSrl, applicationSrl, roleId, secretId)
-        airflowService.triggerDag(dagId = "deploy", conf = emptyMap())
+        airflowService.triggerDag(dagId = DAG_ID, conf = emptyMap())
     }
 
 }
