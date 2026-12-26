@@ -23,9 +23,9 @@ data class BuildJobPayload(
     @field:Schema(description = "Message")
     val message: String?,
     @field:Schema(description = "Started at")
-    val startedAt: String?,
+    val startedAt: OffsetDateTime?,
     @field:Schema(description = "Ended at")
-    val endedAt: String?,
+    val endedAt: OffsetDateTime?,
     @field:Schema(description = "Created at")
     val createdAt: OffsetDateTime,
     @field:Schema(description = "Modified at")
@@ -40,8 +40,8 @@ data class BuildJobPayload(
         reason = job.reason,
         step = job.step,
         message = job.message,
-        startedAt = job.startedAt?.toString(),
-        endedAt = job.endedAt?.toString(),
+        startedAt = job.startedAt?.asOffset(),
+        endedAt = job.endedAt?.asOffset(),
         createdAt = job.createdAt.asOffset(),
         modifiedAt = job.modifiedAt.asOffset()
     )
