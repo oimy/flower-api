@@ -38,6 +38,17 @@ class DeployJobServiceImpl(
         deployJobRepository.save(deployJobEntity)
     }
 
+    @Transactional
+    override fun pollPending(): DeployJob? {
+        val jobSrl: Long = deployJobRepository.findSrlByStatusIsPendingOrderByCreatedAtAscForUpdateSkipLocked()
+            ?: return null
+        val jobEntity: ApplicationDeployJobEntity = deployJobRepository.findByIdOrNull(jobSrl)
+            ?: throw EntityNotFoundException()
+
+        jobEntity.progress()
+        return DeployJob(jobEntity)
+    }
+
     @Transactional(readOnly = true)
     override fun findAllByOrderByModifiedAtDesc(): List<DeployJob> =
         deployJobRepository.findAllByOrderByModifiedAtDesc().map { DeployJob(it) }

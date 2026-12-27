@@ -8,6 +8,8 @@ interface DeployJobService {
 
     fun save(buildJobSrl: Long, applicationSrl: Long, roleId: String, secretId: String)
 
+    fun pollPending(): DeployJob?
+
     fun findAllByOrderByModifiedAtDesc(): List<DeployJob>
 
     fun findAllByStatus(status: JobStatus): List<DeployJob>

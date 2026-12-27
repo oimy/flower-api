@@ -29,6 +29,17 @@ class BuildJobServiceImpl(
         return BuildJob(buildJobRepository.save(buildJobEntity))
     }
 
+    @Transactional
+    override fun pollPending(): BuildJob? {
+        val jobSrl: Long = buildJobRepository.findSrlByStatusIsPendingOrderByCreatedAtAscForUpdateSkipLocked()
+            ?: return null
+        val jobEntity: ApplicationBuildJobEntity = buildJobRepository.findByIdOrNull(jobSrl)
+            ?: throw EntityNotFoundException()
+
+        jobEntity.progress()
+        return BuildJob(jobEntity)
+    }
+
     @Transactional(readOnly = true)
     override fun findBySrl(srl: Long): BuildJob =
         buildJobRepository.findByIdOrNull(srl)

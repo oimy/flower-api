@@ -8,6 +8,8 @@ interface BuildJobService {
 
     fun save(applicationSrl: Long, imageTag: String): BuildJob
 
+    fun pollPending(): BuildJob?
+
     fun findBySrl(srl: Long): BuildJob
 
     fun findAllByOrderByModifiedAtDesc(): List<BuildJob>

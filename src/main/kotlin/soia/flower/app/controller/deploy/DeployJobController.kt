@@ -28,6 +28,10 @@ class DeployJobController(
         )
     }
 
+    @GetMapping("/poll/pending")
+    fun pollPending(): DeployJobPayload? =
+        deployJobService.pollPending()?.let { DeployJobPayload(it) }
+
     @GetMapping("/pending")
     fun getPendingJobs(): List<DeployJobPayload> =
         deployJobService.findAllByStatus(status = JobStatus.PENDING).map { DeployJobPayload(it) }
