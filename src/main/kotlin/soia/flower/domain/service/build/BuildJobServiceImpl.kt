@@ -37,6 +37,7 @@ class BuildJobServiceImpl(
             ?: throw EntityNotFoundException()
 
         jobEntity.progress()
+        jobEntity.startedAt = LocalDateTime.now()
         return BuildJob(jobEntity)
     }
 

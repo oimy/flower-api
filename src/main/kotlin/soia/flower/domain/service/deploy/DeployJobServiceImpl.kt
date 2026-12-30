@@ -13,6 +13,7 @@ import soia.flower.infra.database.dolphin.build.ApplicationBuildJobRepository
 import soia.flower.infra.database.dolphin.deploy.ApplicationDeployJobEntity
 import soia.flower.infra.database.dolphin.deploy.ApplicationDeployJobRepository
 import soia.flower.infra.database.dolphin.deploy.enums.DeployStep
+import java.time.LocalDateTime
 
 @Service
 class DeployJobServiceImpl(
@@ -46,6 +47,7 @@ class DeployJobServiceImpl(
             ?: throw EntityNotFoundException()
 
         jobEntity.progress()
+        jobEntity.startedAt = LocalDateTime.now()
         return DeployJob(jobEntity)
     }
 
@@ -57,6 +59,7 @@ class DeployJobServiceImpl(
     override fun findAllByStatus(status: JobStatus): List<DeployJob> =
         deployJobRepository.findAllByStatus(status).map { DeployJob(it) }
 
+    @Deprecated("")
     @Transactional
     override fun start(srl: Long) {
         val deployJobEntity: ApplicationDeployJobEntity = deployJobRepository.findByIdOrNull(srl)
@@ -84,6 +87,7 @@ class DeployJobServiceImpl(
             ?: throw EntityNotFoundException()
 
         deployJobEntity.success()
+        deployJobEntity.endedAt = LocalDateTime.now()
     }
 
     @Transactional
@@ -92,6 +96,7 @@ class DeployJobServiceImpl(
             ?: throw EntityNotFoundException()
 
         deployJobEntity.fail(reason)
+        deployJobEntity.endedAt = LocalDateTime.now()
     }
 
 }

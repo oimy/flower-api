@@ -14,6 +14,7 @@ interface DeployJobService {
 
     fun findAllByStatus(status: JobStatus): List<DeployJob>
 
+    @Deprecated("")
     fun start(srl: Long)
 
     fun progress(srl: Long, step: DeployStep, message: String?)

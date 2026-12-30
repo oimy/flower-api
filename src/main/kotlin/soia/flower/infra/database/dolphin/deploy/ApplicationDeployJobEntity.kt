@@ -5,6 +5,7 @@ import soia.flower.infra.database.dolphin.application.ApplicationEntity
 import soia.flower.infra.database.dolphin.base.JobEntity
 import soia.flower.infra.database.dolphin.build.ApplicationBuildJobEntity
 import soia.flower.infra.database.dolphin.deploy.enums.DeployStep
+import java.time.LocalDateTime
 
 @Entity
 @Table(name = "application_deploy_job")
@@ -24,6 +25,10 @@ class ApplicationDeployJobEntity(
 
     var roleId: String,
 
-    val secretId: String,
+    var secretId: String,
+
+    var startedAt: LocalDateTime? = null,
+
+    var endedAt: LocalDateTime? = null,
 ) :
     JobEntity()
