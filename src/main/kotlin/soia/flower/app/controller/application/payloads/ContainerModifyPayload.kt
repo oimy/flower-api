@@ -8,6 +8,8 @@ data class ContainerModifyPayload(
     val image: String,
     @field:Schema(description = "Image pull policy", example = "IF_NOT_PRESENT")
     val imagePullPolicy: ImagePullPolicy,
+    @field:Schema(description = "Is it initContainer")
+    val initialized: Boolean,
     @field:Schema(description = "Entrypoints", example = "[\"java\", \"-jar\", \"app.jar\"]")
     val entrypoints: List<String>,
     @field:Schema(description = "Arguments", example = "[\"--spring.profiles.active=prod\"]")

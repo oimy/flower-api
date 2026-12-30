@@ -31,6 +31,7 @@ interface DeploymentService {
         containerSrl: Long,
         image: String,
         imagePullPolicy: ImagePullPolicy,
+        initialized: Boolean,
         entrypoints: List<String>,
         args: List<String>,
         resourceMap: Map<String, Any>,

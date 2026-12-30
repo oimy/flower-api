@@ -29,6 +29,8 @@ class ApplicationContainerEntity(
 
     var image: String,
 
+    var initialized: Boolean = false,
+
     @Enumerated(value = EnumType.STRING)
     var imagePullPolicy: ImagePullPolicy,
 

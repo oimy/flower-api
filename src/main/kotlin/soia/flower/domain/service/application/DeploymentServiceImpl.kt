@@ -114,6 +114,7 @@ class DeploymentServiceImpl(
         containerSrl: Long,
         image: String,
         imagePullPolicy: ImagePullPolicy,
+        initialized: Boolean,
         entrypoints: List<String>,
         args: List<String>,
         resourceMap: Map<String, Any>,
@@ -130,6 +131,7 @@ class DeploymentServiceImpl(
 
         containerEntity.image = image
         containerEntity.imagePullPolicy = imagePullPolicy
+        containerEntity.initialized = initialized
         containerEntity.entrypoints.clear()
         containerEntity.entrypoints.addAll(entrypoints)
         containerEntity.args.clear()

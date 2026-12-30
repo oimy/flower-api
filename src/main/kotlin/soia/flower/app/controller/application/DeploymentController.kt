@@ -66,6 +66,7 @@ class DeploymentController(
             containerSrl = containerSrl,
             image = container.image,
             imagePullPolicy = container.imagePullPolicy,
+            initialized = container.initialized,
             entrypoints = container.entrypoints,
             args = container.args,
             resourceMap = container.resourceMap,
