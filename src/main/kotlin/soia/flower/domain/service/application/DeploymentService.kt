@@ -21,7 +21,19 @@ interface DeploymentService {
 
     fun modify(applicationSrl: Long, replicaCount: Int, terminationGracePeriodSeconds: Int, etcMap: Map<String, Any>)
 
-    fun saveContainer(applicationSrl: Long, deploymentSrl: Long, name: String, image: String)
+    fun saveContainer(
+        applicationSrl: Long,
+        deploymentSrl: Long,
+        name: String,
+        image: String,
+        imagePullPolicy: ImagePullPolicy,
+        initialized: Boolean,
+        entrypoints: List<String>,
+        args: List<String>,
+        resourceMap: Map<String, Any>,
+        probeMap: Map<String, Any>,
+        etcMap: Map<String, Any>,
+    )
 
     fun findAllContainers(applicationSrl: Long, deploymentSrl: Long): List<Container>
 

@@ -74,6 +74,13 @@ class DeploymentServiceImpl(
         deploymentSrl: Long,
         name: String,
         image: String,
+        imagePullPolicy: ImagePullPolicy,
+        initialized: Boolean,
+        entrypoints: List<String>,
+        args: List<String>,
+        resourceMap: Map<String, Any>,
+        probeMap: Map<String, Any>,
+        etcMap: Map<String, Any>,
     ) {
         val deploymentEntity = applicationRepository.findBySrlFetchEager(applicationSrl)
             ?.deployment
@@ -84,12 +91,13 @@ class DeploymentServiceImpl(
             deployment = deploymentEntity,
             name = name,
             image = image,
-            imagePullPolicy = ImagePullPolicy.IF_NOT_PRESENT,
-            entrypoints = mutableListOf(),
-            args = mutableListOf(),
-            resourceMap = mutableMapOf(),
-            probeMap = mutableMapOf(),
-            etcMap = mutableMapOf()
+            imagePullPolicy = imagePullPolicy,
+            initialized = initialized,
+            entrypoints = entrypoints.toMutableList(),
+            args = args.toMutableList(),
+            resourceMap = resourceMap.toMutableMap(),
+            probeMap = probeMap.toMutableMap(),
+            etcMap = etcMap.toMutableMap(),
         )
         deploymentEntity.containers.add(containerEntity)
     }

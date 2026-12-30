@@ -40,7 +40,14 @@ class DeploymentController(
             applicationSrl = applicationSrl,
             deploymentSrl = deploymentSrl,
             name = container.name,
-            image = container.image
+            image = container.image,
+            imagePullPolicy = container.imagePullPolicy,
+            initialized = container.initialized,
+            entrypoints = container.entrypoints,
+            args = container.args,
+            resourceMap = container.resourceMap,
+            probeMap = container.probeMap,
+            etcMap = container.etcMap,
         )
 
     @GetMapping("/{applicationSrl}/deployments/{deploymentSrl}/containers")
