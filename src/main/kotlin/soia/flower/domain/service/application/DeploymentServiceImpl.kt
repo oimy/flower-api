@@ -54,7 +54,7 @@ class DeploymentServiceImpl(
     @Transactional
     override fun modify(
         applicationSrl: Long,
-        replicaCount: Int,
+        replicas: Int,
         terminationGracePeriodSeconds: Int,
         etcMap: Map<String, Any>,
     ) {
@@ -63,7 +63,7 @@ class DeploymentServiceImpl(
         val deploymentEntity: ApplicationDeploymentEntity? = applicationEntity.deployment
         check(deploymentEntity != null) { "Deployment not found" }
 
-        deploymentEntity.replicas = replicaCount
+        deploymentEntity.replicas = replicas
         deploymentEntity.terminationGracePeriodSeconds = terminationGracePeriodSeconds
         deploymentEntity.etcMap = etcMap
     }

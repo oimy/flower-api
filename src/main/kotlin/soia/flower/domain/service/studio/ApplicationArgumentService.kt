@@ -9,7 +9,7 @@ interface ApplicationArgumentService {
         namespace: String,
         comment: String,
         version: String,
-        replicaCount: Int,
+        replicas: Int,
         internalPort: Short,
         externalPort: Short,
         projectName: String,

@@ -19,7 +19,7 @@ interface DeploymentService {
 
     fun findByApplication(applicationSrl: Long): Deployment
 
-    fun modify(applicationSrl: Long, replicaCount: Int, terminationGracePeriodSeconds: Int, etcMap: Map<String, Any>)
+    fun modify(applicationSrl: Long, replicas: Int, terminationGracePeriodSeconds: Int, etcMap: Map<String, Any>)
 
     fun saveContainer(
         applicationSrl: Long,

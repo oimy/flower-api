@@ -30,7 +30,7 @@ class ApplicationController(
             namespace = application.namespace,
             comment = application.comment,
             version = application.version,
-            replicaCount = application.replicaCount,
+            replicas = application.replicas,
             internalPort = application.internalPort,
             externalPort = application.externalPort,
             projectName = application.projectName,

@@ -15,7 +15,7 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
         namespace: String,
         comment: String,
         version: String,
-        replicaCount: Int,
+        replicas: Int,
         internalPort: Short,
         externalPort: Short,
         projectName: String,
@@ -45,7 +45,7 @@ class ApplicationArgumentServiceImpl : ApplicationArgumentService {
         )
 
         val deployment = DeploymentSave(
-            replicas = replicaCount,
+            replicas = replicas,
             terminationGracePeriodSeconds = 60
         )
         val containers = listOf(

@@ -23,7 +23,7 @@ data class ApplicationCreatePayload(
 
     @field:Schema(description = "Number of replicas", example = "1")
     @field:Min(1)
-    val replicaCount: Int,
+    val replicas: Int,
 
     @field:Schema(description = "Internal port of the container", example = "8080")
     @field:Max(33000)
