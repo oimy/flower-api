@@ -5,6 +5,7 @@ import soia.flower.app.controller.build.payloads.BuildJobFailPayload
 import soia.flower.app.controller.build.payloads.BuildJobPayload
 import soia.flower.app.controller.build.payloads.BuildJobProgressPayload
 import soia.flower.app.controller.build.payloads.BuildJobSavePayload
+import soia.flower.domain.service.airflow.AirflowService
 import soia.flower.domain.service.build.BuildJobService
 import soia.flower.domain.service.build.BuildService
 import soia.flower.infra.database.auditor.annotations.Audited
@@ -15,12 +16,20 @@ import soia.flower.infra.database.dolphin.base.enums.JobStatus
 class BuildJobController(
     private val buildJobService: BuildJobService,
     private val buildService: BuildService,
+    private val airflowService: AirflowService,
 ) {
+
+    companion object {
+        private const val BUILD_DAG_ID = "build_application_v1"
+    }
 
     @PostMapping
     @Audited
-    fun save(@RequestBody payload: BuildJobSavePayload) =
-        BuildJobPayload(job = buildService.create(payload.applicationSrl, payload.imageTag))
+    fun save(@RequestBody payload: BuildJobSavePayload): BuildJobPayload {
+        val savedJob = buildService.save(payload.applicationSrl, payload.imageTag)
+        airflowService.triggerDag(dagId = BUILD_DAG_ID)
+        return BuildJobPayload(savedJob)
+    }
 
     @GetMapping
     fun findAll(): List<BuildJobPayload> =

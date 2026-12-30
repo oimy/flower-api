@@ -12,14 +12,9 @@ class BuildServiceImpl(
 ) :
     BuildService {
 
-    companion object {
-        private const val DAG_ID = "build_application_v1"
-    }
-
     @Transactional
-    override fun create(applicationSrl: Long, imageTag: String): BuildJob {
+    override fun save(applicationSrl: Long, imageTag: String): BuildJob {
         val buildJob = buildJobService.save(applicationSrl, imageTag)
-        airflowService.triggerDag(dagId = DAG_ID, conf = emptyMap())
         return buildJob
     }
 
