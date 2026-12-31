@@ -12,7 +12,7 @@ class DeployServiceImpl(
     DeployService {
 
     companion object {
-        private const val DAG_ID = "deploy_application_v1"
+        private const val DAG_ID = "deploy_application_v2"
     }
 
     @Transactional

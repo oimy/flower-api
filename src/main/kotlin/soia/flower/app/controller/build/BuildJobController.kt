@@ -20,7 +20,7 @@ class BuildJobController(
 ) {
 
     companion object {
-        private const val BUILD_DAG_ID = "build_application_v1"
+        private const val BUILD_DAG_ID = "build_application_v2"
     }
 
     @PostMapping
